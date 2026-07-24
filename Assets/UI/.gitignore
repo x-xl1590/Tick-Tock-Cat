@@ -1,0 +1,8 @@
+# Large, reproducible art-pipeline inputs and intermediate renders.
+ArtSource~/
+Art/Generated/
+
+# Local Python environment and caches.
+Tools~/PsdPipeline/.venv/
+Tools~/PsdPipeline/__pycache__/
+Tools~/PsdPipeline/*.pyc

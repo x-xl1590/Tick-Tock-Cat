@@ -1,0 +1,287 @@
+﻿document_index,document_name,document_relative_path,canvas_width,canvas_height,layer_index,layer_depth,layer_path,layer_name,layer_kind,visible,left,top,right,bottom,exported_left,exported_top,exported_width,exported_height,category,output_relative_path,status,warning
+1,封面.psd,Cat_ART/封面.psd,1920,1280,1,0,1,1,pixel,True,0,0,1920,1280,0,0,1920,1280,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_001_1.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,2,0,2,2,pixel,True,1316,563,1908,723,1316,563,592,160,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_002_2.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,3,0,start,start,pixel,True,1358,599,1684,681,1358,599,326,82,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_003_start.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,4,0,3,3,pixel,True,1316,1085,1908,1245,1316,1085,592,160,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_004_3.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,5,0,4,4,pixel,True,1316,912,1908,1072,1316,912,592,160,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_005_4.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,6,0,5,5,pixel,True,1316,739,1908,899,1316,739,592,160,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_006_5.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,7,0,How to play,How to play,pixel,True,1358,788,1867,841,1358,788,509,53,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_007_how_to_play.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,8,0,exit,exit,pixel,True,1358,948,1641,1017,1358,948,283,69,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_008_exit.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,9,0,SETTINGS,SETTINGS,pixel,True,1357,1130,1739,1194,1357,1130,382,64,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_009_settings.png,exported,resumed_existing_png
+1,封面.psd,Cat_ART/封面.psd,1920,1280,10,0,6,6,pixel,True,38,72,942,380,38,72,904,308,Unsorted,001_doc_001/Unsorted/ui_asset_doc_001_010_6.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,2,0,矩形 1,矩形 1,pixel,True,223,70,1695,1009,223,70,1472,939,Unsorted,002_ui1/Unsorted/ui_asset_ui1_002_1.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,3,0,图层 1,图层 1,pixel,True,237,42,1676,1005,237,42,1439,963,Unsorted,002_ui1/Unsorted/ui_asset_ui1_003_1.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,4,0,矩形 3,矩形 3,pixel,True,478,170,1446,712,478,170,968,542,Unsorted,002_ui1/Unsorted/ui_asset_ui1_004_3.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,5,0,矩形 4,矩形 4,pixel,True,298,818,1063,897,298,818,765,79,Unsorted,002_ui1/Unsorted/ui_asset_ui1_005_4.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,6,0,矩形 5,矩形 5,pixel,True,347,728,552,789,347,728,205,61,Unsorted,002_ui1/Unsorted/ui_asset_ui1_006_5.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,7,0,矩形 6,矩形 6,pixel,True,562,728,768,791,562,728,206,63,Unsorted,002_ui1/Unsorted/ui_asset_ui1_007_6.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,8,0,矩形 7,矩形 7,pixel,True,778,726,984,791,778,726,206,65,Unsorted,002_ui1/Unsorted/ui_asset_ui1_008_7.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,9,0,矩形 8,矩形 8,pixel,True,1011,724,1299,792,1011,724,288,68,Unsorted,002_ui1/Unsorted/ui_asset_ui1_009_8.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,10,0,矩形 9,矩形 9,pixel,True,1085,818,1327,884,1085,818,242,66,Unsorted,002_ui1/Unsorted/ui_asset_ui1_010_9.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,11,0,矩形 10,矩形 10,pixel,True,1344,808,1672,895,1344,808,328,87,Unsorted,002_ui1/Unsorted/ui_asset_ui1_011_10.png,exported,resumed_existing_png
+2,照片UI1.psd,Cat_ART/照片UI1.psd,1920,1080,12,0,captured!,captured!,pixel,True,805,88,1146,173,805,88,341,85,Unsorted,002_ui1/Unsorted/ui_asset_ui1_012_captured.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,1,0,背景,背景,pixel,True,0,0,2500,2500,0,0,2500,2500,Backgrounds,003_psd/Backgrounds/ui_bg_psd_001_layer_001.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,3,0,新建组,新建组,group,True,0,0,2500,2500,0,0,175,233,Unsorted,003_psd/Unsorted/ui_asset_psd_003_layer_003.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,4,1,新建组/图层 31,图层 31,pixel,True,0,0,2500,2500,0,0,175,233,Unsorted,003_psd/Unsorted/ui_asset_psd_004_31.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,5,0,新建组,新建组,group,True,0,0,2500,2500,0,0,184,215,Unsorted,003_psd/Unsorted/ui_asset_psd_005_layer_005.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,6,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,0,0,184,215,Unsorted,003_psd/Unsorted/ui_asset_psd_006_33.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,7,0,新建组,新建组,group,True,0,0,2500,2500,0,0,185,204,Unsorted,003_psd/Unsorted/ui_asset_psd_007_layer_007.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,8,1,新建组/图层 37,图层 37,pixel,True,0,0,2500,2500,0,0,185,204,Unsorted,003_psd/Unsorted/ui_asset_psd_008_37.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,9,0,新建组,新建组,group,True,0,0,2500,2500,0,0,186,187,Unsorted,003_psd/Unsorted/ui_asset_psd_009_layer_009.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,10,1,新建组/图层 35,图层 35,pixel,True,0,0,2500,2500,0,0,186,187,Unsorted,003_psd/Unsorted/ui_asset_psd_010_35.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,11,0,新建组,新建组,group,True,0,0,2500,2500,0,0,139,283,Unsorted,003_psd/Unsorted/ui_asset_psd_011_layer_011.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,12,1,新建组/图层 38,图层 38,pixel,True,0,0,2500,2500,0,0,139,283,Unsorted,003_psd/Unsorted/ui_asset_psd_012_38.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,13,0,新建组,新建组,group,True,0,0,2500,2500,0,0,122,386,Unsorted,003_psd/Unsorted/ui_asset_psd_013_layer_013.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,14,1,新建组/图层 40,图层 40,pixel,True,0,0,2500,2500,0,0,122,386,Unsorted,003_psd/Unsorted/ui_asset_psd_014_40.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,15,0,新建组,新建组,group,True,0,0,2500,2500,0,0,107,393,Unsorted,003_psd/Unsorted/ui_asset_psd_015_layer_015.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,16,1,新建组/图层 44,图层 44,pixel,True,0,0,2500,2500,0,0,107,393,Unsorted,003_psd/Unsorted/ui_asset_psd_016_44.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,17,0,新建组,新建组,group,True,0,0,2500,2500,0,0,133,387,Unsorted,003_psd/Unsorted/ui_asset_psd_017_layer_017.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,18,1,新建组/图层 42,图层 42,pixel,True,0,0,2500,2500,0,0,133,387,Unsorted,003_psd/Unsorted/ui_asset_psd_018_42.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,19,0,新建组,新建组,group,True,0,0,2500,2500,0,0,162,311,Unsorted,003_psd/Unsorted/ui_asset_psd_019_layer_019.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,20,1,新建组/图层 45,图层 45,pixel,True,0,0,2500,2500,0,0,162,311,Unsorted,003_psd/Unsorted/ui_asset_psd_020_45.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,21,0,新建组,新建组,group,True,0,0,2500,2500,0,0,147,188,Unsorted,003_psd/Unsorted/ui_asset_psd_021_layer_021.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,22,1,新建组/图层 47,图层 47,pixel,True,0,0,2500,2500,0,0,147,188,Unsorted,003_psd/Unsorted/ui_asset_psd_022_47.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,23,0,新建组,新建组,group,True,0,0,2500,2500,0,0,150,193,Unsorted,003_psd/Unsorted/ui_asset_psd_023_layer_023.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,24,1,新建组/图层 46,图层 46,pixel,True,0,0,2500,2500,0,0,150,193,Unsorted,003_psd/Unsorted/ui_asset_psd_024_46.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,25,0,新建组,新建组,group,True,0,0,2500,2500,0,0,185,187,Unsorted,003_psd/Unsorted/ui_asset_psd_025_layer_025.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,26,1,新建组/图层 52,图层 52,pixel,True,0,0,2500,2500,0,0,185,187,Unsorted,003_psd/Unsorted/ui_asset_psd_026_52.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,27,0,新建组,新建组,group,True,0,0,2500,2500,0,0,172,178,Unsorted,003_psd/Unsorted/ui_asset_psd_027_layer_027.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,28,1,新建组/图层 54,图层 54,pixel,True,0,0,2500,2500,0,0,172,178,Unsorted,003_psd/Unsorted/ui_asset_psd_028_54.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,29,0,新建组,新建组,group,True,0,0,2500,2500,0,0,155,178,Unsorted,003_psd/Unsorted/ui_asset_psd_029_layer_029.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,30,1,新建组/图层 52,图层 52,pixel,True,0,0,2500,2500,0,0,155,178,Unsorted,003_psd/Unsorted/ui_asset_psd_030_52.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,31,0,新建组,新建组,group,True,0,0,2500,2500,0,0,130,183,Unsorted,003_psd/Unsorted/ui_asset_psd_031_layer_031.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,32,1,新建组/图层 58,图层 58,pixel,True,0,0,2500,2500,0,0,130,183,Unsorted,003_psd/Unsorted/ui_asset_psd_032_58.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,33,0,新建组,新建组,group,True,0,0,2500,2500,0,0,156,193,Unsorted,003_psd/Unsorted/ui_asset_psd_033_layer_033.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,34,1,新建组/图层 46,图层 46,pixel,True,0,0,2500,2500,0,0,156,193,Unsorted,003_psd/Unsorted/ui_asset_psd_034_46.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,35,0,新建组,新建组,group,True,0,0,2500,2500,0,0,167,182,Unsorted,003_psd/Unsorted/ui_asset_psd_035_layer_035.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,36,1,新建组/图层 62,图层 62,pixel,True,0,0,2500,2500,0,0,167,182,Unsorted,003_psd/Unsorted/ui_asset_psd_036_62.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,37,0,新建组,新建组,group,True,0,0,2500,2500,0,0,172,172,Unsorted,003_psd/Unsorted/ui_asset_psd_037_layer_037.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,38,1,新建组/图层 64,图层 64,pixel,True,0,0,2500,2500,0,0,172,172,Unsorted,003_psd/Unsorted/ui_asset_psd_038_64.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,39,0,新建组,新建组,group,True,0,0,2500,2500,0,0,182,175,Unsorted,003_psd/Unsorted/ui_asset_psd_039_layer_039.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,40,1,新建组/图层 66,图层 66,pixel,True,0,0,2500,2500,0,0,182,175,Unsorted,003_psd/Unsorted/ui_asset_psd_040_66.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,41,0,新建组,新建组,group,True,0,0,2500,2500,0,0,149,173,Unsorted,003_psd/Unsorted/ui_asset_psd_041_layer_041.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,42,1,新建组/图层 68,图层 68,pixel,True,0,0,2500,2500,0,0,149,173,Unsorted,003_psd/Unsorted/ui_asset_psd_042_68.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,43,0,新建组,新建组,group,True,0,0,2500,2500,0,0,130,186,Unsorted,003_psd/Unsorted/ui_asset_psd_043_layer_043.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,44,1,新建组/图层 70,图层 70,pixel,True,0,0,2500,2500,0,0,130,186,Unsorted,003_psd/Unsorted/ui_asset_psd_044_70.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,45,0,新建组,新建组,group,True,0,0,2500,2500,0,0,138,194,Unsorted,003_psd/Unsorted/ui_asset_psd_045_layer_045.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,46,1,新建组/图层 72,图层 72,pixel,True,0,0,2500,2500,0,0,138,194,Unsorted,003_psd/Unsorted/ui_asset_psd_046_72.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,47,0,新建组,新建组,group,True,0,0,2500,2500,0,0,126,181,Unsorted,003_psd/Unsorted/ui_asset_psd_047_layer_047.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,48,1,新建组/图层 74,图层 74,pixel,True,0,0,2500,2500,0,0,126,181,Unsorted,003_psd/Unsorted/ui_asset_psd_048_74.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,49,0,新建组,新建组,group,True,0,0,2500,2500,0,0,135,232,Unsorted,003_psd/Unsorted/ui_asset_psd_049_layer_049.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,50,1,新建组/图层 76,图层 76,pixel,True,0,0,2500,2500,0,0,135,232,Unsorted,003_psd/Unsorted/ui_asset_psd_050_76.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,51,0,新建组,新建组,group,True,0,0,2500,2500,0,0,148,274,Unsorted,003_psd/Unsorted/ui_asset_psd_051_layer_051.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,52,1,新建组/图层 78,图层 78,pixel,True,0,0,2500,2500,0,0,148,274,Unsorted,003_psd/Unsorted/ui_asset_psd_052_78.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,53,0,新建组,新建组,group,True,0,0,2500,2500,0,0,111,339,Unsorted,003_psd/Unsorted/ui_asset_psd_053_layer_053.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,54,1,新建组/图层 80,图层 80,pixel,True,0,0,2500,2500,0,0,111,339,Unsorted,003_psd/Unsorted/ui_asset_psd_054_80.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,55,0,新建组,新建组,group,True,0,0,2500,2500,0,0,137,319,Unsorted,003_psd/Unsorted/ui_asset_psd_055_layer_055.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,56,1,新建组/图层 82,图层 82,pixel,True,0,0,2500,2500,0,0,137,319,Unsorted,003_psd/Unsorted/ui_asset_psd_056_82.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,57,0,新建组,新建组,group,True,0,0,2500,2500,0,0,188,195,Unsorted,003_psd/Unsorted/ui_asset_psd_057_layer_057.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,58,1,新建组/图层 84,图层 84,pixel,True,0,0,2500,2500,0,0,188,195,Unsorted,003_psd/Unsorted/ui_asset_psd_058_84.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,59,0,新建组,新建组,group,True,0,0,2500,2500,0,0,216,172,Unsorted,003_psd/Unsorted/ui_asset_psd_059_layer_059.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,60,1,新建组/图层 86,图层 86,pixel,True,0,0,2500,2500,0,0,216,172,Unsorted,003_psd/Unsorted/ui_asset_psd_060_86.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,61,0,新建组,新建组,group,True,0,0,2500,2500,0,0,221,172,Unsorted,003_psd/Unsorted/ui_asset_psd_061_layer_061.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,62,1,新建组/图层 88,图层 88,pixel,True,0,0,2500,2500,0,0,221,172,Unsorted,003_psd/Unsorted/ui_asset_psd_062_88.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,63,0,新建组,新建组,group,True,0,0,2500,2500,0,0,228,184,Unsorted,003_psd/Unsorted/ui_asset_psd_063_layer_063.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,64,1,新建组/图层 90,图层 90,pixel,True,0,0,2500,2500,0,0,228,184,Unsorted,003_psd/Unsorted/ui_asset_psd_064_90.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,65,0,新建组,新建组,group,True,0,0,2500,2500,0,0,213,197,Unsorted,003_psd/Unsorted/ui_asset_psd_065_layer_065.png,exported,resumed_existing_png
+3,猫出场模版精灵图psd.psd,Cat_ART/猫出场模版精灵图psd.psd,2500,2500,66,1,新建组/图层 92,图层 92,pixel,True,0,0,2500,2500,0,0,213,197,Unsorted,003_psd/Unsorted/ui_asset_psd_066_92.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,1,0,背景,背景,pixel,True,0,0,2500,2500,0,0,2500,2500,Backgrounds,004_doc_004/Backgrounds/ui_bg_doc_004_001_layer_001.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,3,0,新建组,新建组,group,True,0,0,2500,2500,0,0,176,238,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_003_layer_003.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,4,1,新建组/图层35,图层35,pixel,True,0,0,2500,2500,0,0,176,238,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_004_35.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,5,1,新建组/图层 31,图层 31,pixel,True,0,0,2500,2500,0,0,175,233,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_005_31.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,6,0,新建组,新建组,group,True,0,0,2500,2500,0,0,185,220,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_006_layer_006.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,7,1,新建组/图层36,图层36,pixel,True,0,0,2500,2500,0,0,184,220,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_007_36.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,8,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,0,0,185,215,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_008_33.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,9,0,新建组,新建组,group,True,0,0,2500,2500,0,0,185,206,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_009_layer_009.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,10,1,新建组/图层37,图层37,pixel,True,0,0,2500,2500,0,0,180,206,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_010_37.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,11,1,新建组/图层 37,图层 37,pixel,True,0,0,2500,2500,0,0,185,205,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_011_37.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,12,0,新建组,新建组,group,True,0,0,2500,2500,0,0,186,189,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_012_layer_012.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,13,1,新建组/图层38,图层38,pixel,True,0,0,2500,2500,0,0,182,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_013_38.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,14,1,新建组/图层 35,图层 35,pixel,True,0,0,2500,2500,0,0,186,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_014_35.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,15,0,新建组,新建组,group,True,0,0,2500,2500,0,0,140,286,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_015_layer_015.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,16,1,新建组/图层39,图层39,pixel,True,0,0,2500,2500,0,0,136,285,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_016_39.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,17,1,新建组/图层 38,图层 38,pixel,True,0,0,2500,2500,0,0,140,284,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_017_38.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,18,0,新建组,新建组,group,True,0,0,2500,2500,0,0,124,388,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_018_layer_018.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,19,1,新建组/图层40,图层40,pixel,True,0,0,2500,2500,0,0,123,384,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_019_40.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,20,1,新建组/图层 40,图层 40,pixel,True,0,0,2500,2500,0,0,122,386,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_020_40.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,21,0,新建组,新建组,group,True,0,0,2500,2500,0,0,110,393,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_021_layer_021.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,22,1,新建组/图层41,图层41,pixel,True,0,0,2500,2500,0,0,110,391,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_022_41.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,23,1,新建组/图层 44,图层 44,pixel,True,0,0,2500,2500,0,0,107,393,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_023_44.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,24,0,新建组,新建组,group,True,0,0,2500,2500,0,0,134,388,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_024_layer_024.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,25,1,新建组/图层42,图层42,pixel,True,0,0,2500,2500,0,0,133,387,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_025_42.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,26,1,新建组/图层 42,图层 42,pixel,True,0,0,2500,2500,0,0,133,387,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_026_42.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,27,0,新建组,新建组,group,True,0,0,2500,2500,0,0,162,312,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_027_layer_027.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,28,1,新建组/图层43,图层43,pixel,True,0,0,2500,2500,0,0,159,278,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_028_43.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,29,1,新建组/图层 45,图层 45,pixel,True,0,0,2500,2500,0,0,162,312,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_029_45.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,30,0,新建组,新建组,group,True,0,0,2500,2500,0,0,149,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_030_layer_030.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,31,1,新建组/图层44,图层44,pixel,True,0,0,2500,2500,0,0,148,187,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_031_44.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,32,1,新建组/图层 47,图层 47,pixel,True,0,0,2500,2500,0,0,148,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_032_47.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,33,0,新建组,新建组,group,True,0,0,2500,2500,0,0,151,193,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_033_layer_033.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,34,1,新建组/图层45,图层45,pixel,True,0,0,2500,2500,0,0,151,192,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_034_45.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,35,1,新建组/图层 46,图层 46,pixel,True,0,0,2500,2500,0,0,150,193,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_035_46.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,36,0,新建组,新建组,group,True,0,0,2500,2500,0,0,185,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_036_layer_036.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,37,1,新建组/图层46,图层46,pixel,True,0,0,2500,2500,0,0,182,186,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_037_46.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,38,1,新建组/图层 52,图层 52,pixel,True,0,0,2500,2500,0,0,185,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_038_52.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,39,0,新建组,新建组,group,True,0,0,2500,2500,0,0,173,179,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_039_layer_039.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,40,1,新建组/图层47,图层47,pixel,True,0,0,2500,2500,0,0,164,179,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_040_47.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,41,1,新建组/图层 54,图层 54,pixel,True,0,0,2500,2500,0,0,173,178,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_041_54.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,42,0,新建组,新建组,group,True,0,0,2500,2500,0,0,155,179,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_042_layer_042.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,43,1,新建组/图层48,图层48,pixel,True,0,0,2500,2500,0,0,135,178,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_043_48.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,44,1,新建组/图层 52,图层 52,pixel,True,0,0,2500,2500,0,0,155,178,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_044_52.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,45,0,新建组,新建组,group,True,0,0,2500,2500,0,0,130,185,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_045_layer_045.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,46,1,新建组/图层49,图层49,pixel,True,0,0,2500,2500,0,0,128,185,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_046_49.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,47,1,新建组/图层 58,图层 58,pixel,True,0,0,2500,2500,0,0,130,184,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_047_58.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,48,0,新建组,新建组,group,True,0,0,2500,2500,0,0,156,195,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_048_layer_048.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,49,1,新建组/图层50,图层50,pixel,True,0,0,2500,2500,0,0,154,194,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_049_50.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,50,1,新建组/图层 46,图层 46,pixel,True,0,0,2500,2500,0,0,156,193,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_050_46.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,51,0,新建组,新建组,group,True,0,0,2500,2500,0,0,168,183,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_051_layer_051.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,52,1,新建组/图层51,图层51,pixel,True,0,0,2500,2500,0,0,164,183,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_052_51.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,53,1,新建组/图层 62,图层 62,pixel,True,0,0,2500,2500,0,0,168,182,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_053_62.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,54,0,新建组,新建组,group,True,0,0,2500,2500,0,0,172,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_054_layer_054.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,55,1,新建组/图层52,图层52,pixel,True,0,0,2500,2500,0,0,170,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_055_52.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,56,1,新建组/图层 64,图层 64,pixel,True,0,0,2500,2500,0,0,172,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_056_64.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,57,0,新建组,新建组,group,True,0,0,2500,2500,0,0,183,175,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_057_layer_057.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,58,1,新建组/图层53,图层53,pixel,True,0,0,2500,2500,0,0,180,173,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_058_53.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,59,1,新建组/图层 66,图层 66,pixel,True,0,0,2500,2500,0,0,183,175,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_059_66.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,60,0,新建组,新建组,group,True,0,0,2500,2500,0,0,149,173,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_060_layer_060.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,61,1,新建组/图层54,图层54,pixel,True,0,0,2500,2500,0,0,147,173,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_061_54.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,62,1,新建组/图层 68,图层 68,pixel,True,0,0,2500,2500,0,0,149,173,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_062_68.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,63,0,新建组,新建组,group,True,0,0,2500,2500,0,0,130,189,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_063_layer_063.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,64,1,新建组/图层55,图层55,pixel,True,0,0,2500,2500,0,0,128,189,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_064_55.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,65,1,新建组/图层 70,图层 70,pixel,True,0,0,2500,2500,0,0,130,186,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_065_70.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,66,0,新建组,新建组,group,True,0,0,2500,2500,0,0,139,201,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_066_layer_066.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,67,1,新建组/图层56,图层56,pixel,True,0,0,2500,2500,0,0,135,200,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_067_56.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,68,1,新建组/图层 72,图层 72,pixel,True,0,0,2500,2500,0,0,139,195,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_068_72.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,69,0,新建组,新建组,group,True,0,0,2500,2500,0,0,126,182,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_069_layer_069.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,70,1,新建组/图层57,图层57,pixel,True,0,0,2500,2500,0,0,122,182,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_070_57.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,71,1,新建组/图层 74,图层 74,pixel,True,0,0,2500,2500,0,0,126,181,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_071_74.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,72,0,新建组,新建组,group,True,0,0,2500,2500,0,0,136,233,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_072_layer_072.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,73,1,新建组/图层58,图层58,pixel,True,0,0,2500,2500,0,0,135,233,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_073_58.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,74,1,新建组/图层 76,图层 76,pixel,True,0,0,2500,2500,0,0,135,232,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_074_76.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,75,0,新建组,新建组,group,True,0,0,2500,2500,0,0,149,276,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_075_layer_075.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,76,1,新建组/图层59,图层59,pixel,True,0,0,2500,2500,0,0,121,276,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_076_59.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,77,1,新建组/图层 78,图层 78,pixel,True,0,0,2500,2500,0,0,149,274,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_077_78.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,78,0,新建组,新建组,group,True,0,0,2500,2500,0,0,111,340,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_078_layer_078.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,79,1,新建组/图层60,图层60,pixel,True,0,0,2500,2500,0,0,109,339,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_079_60.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,80,1,新建组/图层 80,图层 80,pixel,True,0,0,2500,2500,0,0,111,339,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_080_80.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,81,0,新建组,新建组,group,True,0,0,2500,2500,0,0,137,319,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_081_layer_081.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,82,1,新建组/图层61,图层61,pixel,True,0,0,2500,2500,0,0,134,318,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_082_61.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,83,1,新建组/图层 82,图层 82,pixel,True,0,0,2500,2500,0,0,137,319,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_083_82.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,84,0,新建组,新建组,group,True,0,0,2500,2500,0,0,191,195,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_084_layer_084.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,85,1,新建组/图层62,图层62,pixel,True,0,0,2500,2500,0,0,191,188,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_085_62.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,86,1,新建组/图层 84,图层 84,pixel,True,0,0,2500,2500,0,0,188,195,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_086_84.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,87,0,新建组,新建组,group,True,0,0,2500,2500,0,0,217,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_087_layer_087.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,88,1,新建组/图层63,图层63,pixel,True,0,0,2500,2500,0,0,212,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_088_63.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,89,1,新建组/图层 86,图层 86,pixel,True,0,0,2500,2500,0,0,217,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_089_86.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,90,0,新建组,新建组,group,True,0,0,2500,2500,0,0,222,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_090_layer_090.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,91,1,新建组/图层64,图层64,pixel,True,0,0,2500,2500,0,0,220,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_091_64.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,92,1,新建组/图层 88,图层 88,pixel,True,0,0,2500,2500,0,0,222,172,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_092_88.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,93,0,新建组,新建组,group,True,0,0,2500,2500,0,0,230,184,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_093_layer_093.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,94,1,新建组/图层65,图层65,pixel,True,0,0,2500,2500,0,0,230,180,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_094_65.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,95,1,新建组/图层 90,图层 90,pixel,True,0,0,2500,2500,0,0,229,184,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_095_90.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,96,0,新建组,新建组,group,True,0,0,2500,2500,0,0,214,197,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_096_layer_096.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,97,1,新建组/图层66,图层66,pixel,True,0,0,2500,2500,0,0,213,189,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_097_66.png,exported,resumed_existing_png
+4,猫出场耄耋配色.psd,Cat_ART/猫出场耄耋配色.psd,2500,2500,98,1,新建组/图层 92,图层 92,pixel,True,0,0,2500,2500,0,0,214,197,Unsorted,004_doc_004/Unsorted/ui_asset_doc_004_098_92.png,exported,resumed_existing_png
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,2,0,新建组,新建组,group,True,0,0,2500,2500,167,160,183,191,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_002_layer_002.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,3,1,新建组/图层 29,图层 29,pixel,True,0,0,2500,2500,167,160,183,191,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_003_29.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,4,0,新建组,新建组,group,True,0,0,2500,2500,578,153,163,192,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_004_layer_004.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,5,1,新建组/图层 30,图层 30,pixel,True,0,0,2500,2500,578,153,163,192,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_005_30.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,6,0,新建组,新建组,group,True,0,0,2500,2500,924,144,222,197,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_006_layer_006.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,7,1,新建组/图层 32,图层 32,pixel,True,0,0,2500,2500,924,144,222,197,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_007_32.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,8,0,新建组,新建组,group,True,0,0,2500,2500,112,569,263,198,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_008_layer_008.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,9,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,112,569,263,198,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_009_33.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,10,0,新建组,新建组,group,True,0,0,2500,2500,507,562,259,207,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_010_layer_010.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,11,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,507,562,259,207,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_011_33.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,12,0,新建组,新建组,group,True,0,0,2500,2500,907,571,271,200,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_012_layer_012.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,13,1,新建组/图层 34,图层 34,pixel,True,0,0,2500,2500,907,571,271,200,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_013_34.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,14,0,新建组,新建组,group,True,0,0,2500,2500,1316,561,258,197,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_014_layer_014.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,15,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,1316,561,258,197,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_015_33.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,16,0,新建组,新建组,group,True,0,0,2500,2500,1696,551,266,204,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_016_layer_016.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,17,1,新建组/图层 34,图层 34,pixel,True,0,0,2500,2500,1696,551,266,204,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_017_34.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,18,0,新建组,新建组,group,True,0,0,2500,2500,2096,541,291,214,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_018_layer_018.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,19,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,2096,541,291,214,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_019_33.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,20,0,新建组,新建组,group,True,0,0,2500,2500,87,954,303,209,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_020_layer_020.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,21,1,新建组/图层 34,图层 34,pixel,True,0,0,2500,2500,87,954,303,209,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_021_34.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,22,0,新建组,新建组,group,True,0,0,2500,2500,504,966,254,201,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_022_layer_022.png,exported,
+5,猫起身➕走路精灵图.psd,Cat_ART/猫起身➕走路精灵图.psd,2500,2500,23,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,504,966,254,201,Unsorted,005_doc_005/Unsorted/ui_asset_doc_005_023_33.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,2,0,新建组,新建组,group,True,0,0,2500,2500,167,159,184,193,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_002_layer_002.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,3,1,新建组/图层13,图层13,pixel,True,0,0,2500,2500,168,159,183,193,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_003_13.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,4,1,新建组/图层 29,图层 29,pixel,True,0,0,2500,2500,167,160,183,191,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_004_29.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,5,0,新建组,新建组,group,True,0,0,2500,2500,578,151,164,194,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_005_layer_005.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,6,1,新建组/图层14,图层14,pixel,True,0,0,2500,2500,579,151,161,194,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_006_14.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,7,1,新建组/图层 30,图层 30,pixel,True,0,0,2500,2500,578,153,164,192,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_007_30.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,8,0,新建组,新建组,group,True,0,0,2500,2500,924,144,222,198,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_008_layer_008.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,9,1,新建组/图层15,图层15,pixel,True,0,0,2500,2500,924,144,220,198,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_009_15.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,10,1,新建组/图层 32,图层 32,pixel,True,0,0,2500,2500,924,144,222,197,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_010_32.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,11,0,新建组,新建组,group,True,0,0,2500,2500,112,568,263,200,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_011_layer_011.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,12,1,新建组/图层16,图层16,pixel,True,0,0,2500,2500,114,569,260,199,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_012_16.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,13,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,112,568,263,199,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_013_33.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,14,0,新建组,新建组,group,True,0,0,2500,2500,507,562,259,208,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_014_layer_014.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,15,1,新建组/图层17,图层17,pixel,True,0,0,2500,2500,509,562,255,208,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_015_17.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,16,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,507,562,259,207,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_016_33.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,17,0,新建组,新建组,group,True,0,0,2500,2500,907,571,271,200,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_017_layer_017.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,18,1,新建组/图层18,图层18,pixel,True,0,0,2500,2500,909,571,269,200,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_018_18.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,19,1,新建组/图层 34,图层 34,pixel,True,0,0,2500,2500,907,571,271,200,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_019_34.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,20,0,新建组,新建组,group,True,0,0,2500,2500,1316,561,258,197,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_020_layer_020.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,21,1,新建组/图层19,图层19,pixel,True,0,0,2500,2500,1317,561,256,197,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_021_19.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,22,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,1316,561,258,197,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_022_33.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,23,0,新建组,新建组,group,True,0,0,2500,2500,1696,550,267,208,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_023_layer_023.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,24,1,新建组/图层20,图层20,pixel,True,0,0,2500,2500,1697,551,263,207,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_024_20.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,25,1,新建组/图层 34,图层 34,pixel,True,0,0,2500,2500,1696,550,267,205,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_025_34.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,26,0,新建组,新建组,group,True,0,0,2500,2500,2095,541,294,214,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_026_layer_026.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,27,1,新建组/图层21,图层21,pixel,True,0,0,2500,2500,2095,541,294,214,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_027_21.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,28,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,2096,541,291,214,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_028_33.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,29,0,新建组,新建组,group,True,0,0,2500,2500,87,954,304,210,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_029_layer_029.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,30,1,新建组/图层22,图层22,pixel,True,0,0,2500,2500,88,954,301,210,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_030_22.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,31,1,新建组/图层 34,图层 34,pixel,True,0,0,2500,2500,87,954,304,209,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_031_34.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,32,0,新建组,新建组,group,True,0,0,2500,2500,504,966,254,202,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_032_layer_032.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,33,1,新建组/图层23,图层23,pixel,True,0,0,2500,2500,505,967,252,201,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_033_23.png,exported,
+6,猫起身走路耄耋配色.psd,Cat_ART/猫起身走路耄耋配色.psd,2500,2500,34,1,新建组/图层 33,图层 33,pixel,True,0,0,2500,2500,504,966,254,201,Unsorted,006_doc_006/Unsorted/ui_asset_doc_006_034_33.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,2,0,图层 1,图层 1,pixel,True,1745,830,1893,981,1745,830,148,151,Unsorted,007_ui/Unsorted/ui_asset_ui_002_1.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,3,0,矩形 3,矩形 3,pixel,True,363,15,1565,939,363,15,1202,924,Unsorted,007_ui/Unsorted/ui_asset_ui_003_3.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,4,0,图层 4,图层 4,pixel,True,439,295,1487,857,439,295,1048,562,Unsorted,007_ui/Unsorted/ui_asset_ui_004_4.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,5,0,图层 5,图层 5,pixel,True,466,326,1467,832,466,326,1001,506,Unsorted,007_ui/Unsorted/ui_asset_ui_005_5.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,6,0,矩形 7,矩形 7,pixel,True,23,962,576,1070,23,962,553,108,Unsorted,007_ui/Unsorted/ui_asset_ui_006_7.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,7,0,矩形 8,矩形 8,pixel,True,809,962,1114,1066,809,962,305,104,Unsorted,007_ui/Unsorted/ui_asset_ui_007_8.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,8,0,矩形 6,矩形 6,pixel,True,1435,10,1923,165,1435,10,488,155,Unsorted,007_ui/Unsorted/ui_asset_ui_008_6.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,9,0,wait for the cat,wait for the cat,type,True,46,1002,553,1034,46,1002,507,32,Characters,007_ui/Characters/ui_chr_ui_009_wait_for_the_cat.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,10,0,observing,observing,type,True,821,1005,1100,1034,821,1005,279,29,Unsorted,007_ui/Unsorted/ui_asset_ui_010_observing.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,11,0,capture the cat turning around,capture the cat turning around,type,True,1457,51,1888,119,1457,51,431,68,Characters,007_ui/Characters/ui_chr_ui_011_capture_the_cat_turning_around.png,exported,
+7,相机UI.psd,Cat_ART/相机UI.psd,1920,1080,12,0,shoot,shoot,type,True,1615,896,1733,921,1615,896,118,25,Unsorted,007_ui/Unsorted/ui_asset_ui_012_shoot.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,2,0,组 6,组 6,group,True,189,206,1736,822,189,206,1547,616,Unsorted,008_ui/Unsorted/ui_asset_ui_002_6.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,3,1,组 6/矩形 1,矩形 1,pixel,True,189,215,694,821,189,215,505,606,Unsorted,008_ui/Unsorted/ui_asset_ui_003_1.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,4,1,组 6/矩形 2,矩形 2,pixel,True,712,216,1211,822,712,216,499,606,Unsorted,008_ui/Unsorted/ui_asset_ui_004_2.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,5,1,组 6/矩形 3,矩形 3,pixel,True,1237,206,1736,821,1237,206,499,615,Unsorted,008_ui/Unsorted/ui_asset_ui_005_3.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,6,0,组 2,组 2,group,True,456,835,1466,996,456,835,1010,161,Unsorted,008_ui/Unsorted/ui_asset_ui_006_2.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,7,1,组 2/矩形 5,矩形 5,pixel,True,456,835,1466,907,456,835,1010,72,Unsorted,008_ui/Unsorted/ui_asset_ui_007_5.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,8,1,组 2/矩形 6,矩形 6,pixel,True,643,910,975,996,643,910,332,86,Unsorted,008_ui/Unsorted/ui_asset_ui_008_6.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,9,1,组 2/矩形 7,矩形 7,pixel,True,992,910,1291,996,992,910,299,86,Unsorted,008_ui/Unsorted/ui_asset_ui_009_7.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,10,0,组 1,组 1,group,True,226,245,1693,553,226,245,1467,308,Unsorted,008_ui/Unsorted/ui_asset_ui_010_1.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,11,1,组 1/矩形 8,矩形 8,pixel,True,226,245,648,551,226,245,422,306,Unsorted,008_ui/Unsorted/ui_asset_ui_011_8.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,12,1,组 1/矩形 9,矩形 9,pixel,True,750,247,1171,551,750,247,421,304,Unsorted,008_ui/Unsorted/ui_asset_ui_012_9.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,13,1,组 1/矩形 10,矩形 10,pixel,True,1272,245,1693,553,1272,245,421,308,Unsorted,008_ui/Unsorted/ui_asset_ui_013_10.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,14,0,组 3,组 3,group,True,226,562,650,774,226,562,424,212,Unsorted,008_ui/Unsorted/ui_asset_ui_014_3.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,15,1,组 3/矩形 11,矩形 11,pixel,True,228,562,650,617,228,562,422,55,Unsorted,008_ui/Unsorted/ui_asset_ui_015_11.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,16,1,组 3/矩形 12,矩形 12,pixel,True,228,626,432,676,228,626,204,50,Unsorted,008_ui/Unsorted/ui_asset_ui_016_12.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,17,1,组 3/矩形 13,矩形 13,pixel,True,434,624,648,676,434,624,214,52,Unsorted,008_ui/Unsorted/ui_asset_ui_017_13.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,18,1,组 3/矩形 14,矩形 14,pixel,True,226,688,649,774,226,688,423,86,Unsorted,008_ui/Unsorted/ui_asset_ui_018_14.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,19,0,组 4,组 4,group,True,748,560,1170,775,748,560,422,215,Unsorted,008_ui/Unsorted/ui_asset_ui_019_4.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,20,1,组 4/矩形 15,矩形 15,pixel,True,748,560,1170,614,748,560,422,54,Unsorted,008_ui/Unsorted/ui_asset_ui_020_15.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,21,1,组 4/矩形 16,矩形 16,pixel,True,748,626,953,677,748,626,205,51,Unsorted,008_ui/Unsorted/ui_asset_ui_021_16.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,22,1,组 4/矩形 17,矩形 17,pixel,True,957,626,1170,675,957,626,213,49,Unsorted,008_ui/Unsorted/ui_asset_ui_022_17.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,23,1,组 4/矩形 18,矩形 18,pixel,True,749,688,1169,775,749,688,420,87,Unsorted,008_ui/Unsorted/ui_asset_ui_023_18.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,24,0,组 5,组 5,group,True,1269,562,1692,774,1269,562,423,212,Unsorted,008_ui/Unsorted/ui_asset_ui_024_5.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,25,1,组 5/矩形 19,矩形 19,pixel,True,1269,562,1692,615,1269,562,423,53,Unsorted,008_ui/Unsorted/ui_asset_ui_025_19.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,26,1,组 5/矩形 20,矩形 20,pixel,True,1269,627,1475,678,1269,627,206,51,Unsorted,008_ui/Unsorted/ui_asset_ui_026_20.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,27,1,组 5/矩形 21,矩形 21,pixel,True,1478,626,1689,676,1478,626,211,50,Unsorted,008_ui/Unsorted/ui_asset_ui_027_21.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,28,1,组 5/矩形 22,矩形 22,pixel,True,1269,689,1692,774,1269,689,423,85,Unsorted,008_ui/Unsorted/ui_asset_ui_028_22.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,29,0,图层 2,图层 2,pixel,True,822,664,1119,823,822,664,297,159,Unsorted,008_ui/Unsorted/ui_asset_ui_029_2.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,30,0,图层 3,图层 3,pixel,True,1340,683,1666,826,1340,683,326,143,Unsorted,008_ui/Unsorted/ui_asset_ui_030_3.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,31,0,图层 1,图层 1,pixel,True,281,670,661,819,281,670,380,149,Unsorted,008_ui/Unsorted/ui_asset_ui_031_1.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,32,0,图层 7,图层 7,pixel,True,184,43,1729,804,184,43,1545,761,Unsorted,008_ui/Unsorted/ui_asset_ui_032_7.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,33,0,矩形 4 拷贝,矩形 4 拷贝,pixel,True,475,7,1440,271,475,7,965,264,Unsorted,008_ui/Unsorted/ui_asset_ui_033_4.png,exported,
+8,结算UI.psd,Cat_ART/结算UI.psd,1920,1080,34,0,图层 8,图层 8,pixel,True,1695,714,1787,849,1695,714,92,135,Unsorted,008_ui/Unsorted/ui_asset_ui_034_8.png,exported,
+9,背景2.psd,Cat_ART/背景2.psd,1920,1080,1,0,背景,背景,pixel,True,0,0,1920,1080,0,0,1920,1080,Backgrounds,009_2/Backgrounds/ui_bg_2_001_layer_001.png,exported,
+9,背景2.psd,Cat_ART/背景2.psd,1920,1080,2,0,图层1,图层1,pixel,True,0,0,1920,1080,0,0,1920,566,Unsorted,009_2/Unsorted/ui_asset_2_002_1.png,exported,
+9,背景2.psd,Cat_ART/背景2.psd,1920,1080,3,0,图层2,图层2,pixel,True,0,0,1920,1080,0,0,1920,1080,Unsorted,009_2/Unsorted/ui_asset_2_003_2.png,exported,
+9,背景2.psd,Cat_ART/背景2.psd,1920,1080,4,0,图层3,图层3,pixel,True,0,0,1920,1080,0,0,0,0,Unsorted,,skipped_transparent,
