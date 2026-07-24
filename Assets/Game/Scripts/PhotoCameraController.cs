@@ -1,0 +1,200 @@
+using System;
+using UnityEngine;
+
+[DisallowMultipleComponent]
+[RequireComponent(typeof(Camera))]
+public sealed class PhotoCameraController : MonoBehaviour
+{
+    [Header("Photo Mode")]
+    [SerializeField] private KeyCode togglePhotoModeKey = KeyCode.R;
+    [SerializeField] private KeyCode captureKey = KeyCode.Space;
+
+    [Header("Observation Mode (全局观测模式)")]
+    [SerializeField, Tooltip("非拍照模式下的全局视野大小 (越大看得越全)")]
+    private float observationSize = 10f;
+    [SerializeField, Tooltip("镜头切换时的平滑过渡速度")]
+    private float transitionSpeed = 8f;
+
+    [Header("Movement (拍照模式下)")]
+    [SerializeField, Min(0f)] private float moveSpeed = 6f;
+    [SerializeField, Min(0f)] private float zoomSpeed = 1f;
+    [SerializeField, Min(0.01f)] private float minOrthographicSize = 2.5f;
+    [SerializeField, Min(0.01f)] private float maxOrthographicSize = 7.5f;
+
+    [Header("World Bounds")]
+    [SerializeField] private Vector2 boundsCenter = Vector2.zero;
+    [SerializeField] private Vector2 boundsSize = new Vector2(30f, 18f);
+
+    private Camera photoCamera;
+    private bool isPhotoMode;
+
+    // 用于平滑过渡的目标值
+    private Vector3 targetPosition;
+    private float targetOrthographicSize;
+
+    public bool IsPhotoMode => isPhotoMode;
+    public Vector2 ActualMovementVelocity { get; private set; }
+    public float ActualMovementSpeed => ActualMovementVelocity.magnitude;
+
+    public float CameraProximity01
+    {
+        get
+        {
+            GetEffectiveZoomLimits(out float effectiveMin, out float effectiveMax);
+            return Mathf.InverseLerp(effectiveMax, effectiveMin, photoCamera.orthographicSize);
+        }
+    }
+
+    public event Action<bool> PhotoModeChanged;
+    public event Action PhotoRequested;
+
+    private void Awake()
+    {
+        photoCamera = GetComponent<Camera>();
+
+        if (!photoCamera.orthographic)
+        {
+            Debug.LogError("需要正交相机(Orthographic)。", this);
+            enabled = false;
+            return;
+        }
+
+        // 初始化为全局观测模式
+        isPhotoMode = false;
+        targetOrthographicSize = observationSize;
+        targetPosition = new Vector3(boundsCenter.x, boundsCenter.y, transform.position.z);
+
+        // 游戏一开始直接硬切到全局视角，不需要平滑过渡
+        photoCamera.orthographicSize = targetOrthographicSize;
+        transform.position = targetPosition;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(togglePhotoModeKey))
+        {
+            SetPhotoMode(!isPhotoMode);
+        }
+
+        Vector2 positionBeforeFrame = transform.position;
+
+        if (isPhotoMode)
+        {
+            // 拍照模式：玩家输入控制目标值，并受到严格的边界限制
+            ApplyZoomInput();
+            ApplyMovementInput();
+            ClampTargetZoomAndPosition();
+
+            if (Input.GetKeyDown(captureKey))
+            {
+                RequestPhoto();
+            }
+        }
+        else
+        {
+            // 观测模式：目标值强制回到全局中心和全局大小
+            targetOrthographicSize = observationSize;
+            targetPosition = new Vector3(boundsCenter.x, boundsCenter.y, transform.position.z);
+        }
+
+        // 无论在哪种模式，相机都向着目标值平滑移动（Lerp）
+        SmoothTransitionToTarget();
+
+        // 计算供 AI 使用的真实物理速度
+        float deltaTime = Time.deltaTime;
+        ActualMovementVelocity = deltaTime > 0f
+            ? ((Vector2)transform.position - positionBeforeFrame) / deltaTime
+            : Vector2.zero;
+    }
+
+    public void SetPhotoMode(bool enabled)
+    {
+        if (isPhotoMode == enabled) return;
+
+        isPhotoMode = enabled;
+
+        // 当进入拍照模式时，把当前相机的全局参数作为起点，防止跳跃
+        if (isPhotoMode)
+        {
+            targetOrthographicSize = photoCamera.orthographicSize;
+            targetPosition = transform.position;
+            ClampTargetZoomAndPosition(); // 强制拉回拍照限制内
+        }
+
+        PhotoModeChanged?.Invoke(isPhotoMode);
+    }
+
+    public void RequestPhoto()
+    {
+        if (isPhotoMode) PhotoRequested?.Invoke();
+    }
+
+    private void ApplyMovementInput()
+    {
+        Vector2 input = Vector2.zero;
+        if (Input.GetKey(KeyCode.A)) input.x -= 1f;
+        if (Input.GetKey(KeyCode.D)) input.x += 1f;
+        if (Input.GetKey(KeyCode.S)) input.y -= 1f;
+        if (Input.GetKey(KeyCode.W)) input.y += 1f;
+
+        input = Vector2.ClampMagnitude(input, 1f);
+        targetPosition += (Vector3)(input * moveSpeed * Time.deltaTime);
+    }
+
+    private void ApplyZoomInput()
+    {
+        float scrollDelta = Input.mouseScrollDelta.y;
+        if (!Mathf.Approximately(scrollDelta, 0f))
+        {
+            targetOrthographicSize -= scrollDelta * zoomSpeed;
+        }
+    }
+
+    private void ClampTargetZoomAndPosition()
+    {
+        GetEffectiveZoomLimits(out float effectiveMin, out float effectiveMax);
+        targetOrthographicSize = Mathf.Clamp(targetOrthographicSize, effectiveMin, effectiveMax);
+
+        float halfHeight = targetOrthographicSize;
+        float halfWidth = halfHeight * photoCamera.aspect;
+        Vector2 halfBounds = boundsSize * 0.5f;
+
+        float minX = boundsCenter.x - halfBounds.x + halfWidth;
+        float maxX = boundsCenter.x + halfBounds.x - halfWidth;
+        float minY = boundsCenter.y - halfBounds.y + halfHeight;
+        float maxY = boundsCenter.y + halfBounds.y - halfHeight;
+
+        targetPosition.x = minX <= maxX ? Mathf.Clamp(targetPosition.x, minX, maxX) : boundsCenter.x;
+        targetPosition.y = minY <= maxY ? Mathf.Clamp(targetPosition.y, minY, maxY) : boundsCenter.y;
+    }
+
+    private void SmoothTransitionToTarget()
+    {
+        photoCamera.orthographicSize = Mathf.Lerp(
+            photoCamera.orthographicSize,
+            targetOrthographicSize,
+            Time.deltaTime * transitionSpeed);
+
+        transform.position = Vector3.Lerp(
+            transform.position,
+            targetPosition,
+            Time.deltaTime * transitionSpeed);
+    }
+
+    private void GetEffectiveZoomLimits(out float effectiveMin, out float effectiveMax)
+    {
+        float safeAspect = Mathf.Max(0.01f, photoCamera.aspect);
+        float maximumSizeForHeight = boundsSize.y * 0.5f;
+        float maximumSizeForWidth = boundsSize.x * 0.5f / safeAspect;
+        float maximumSizeThatFits = Mathf.Max(0.01f, Mathf.Min(maximumSizeForHeight, maximumSizeForWidth));
+
+        effectiveMax = Mathf.Min(maxOrthographicSize, maximumSizeThatFits);
+        effectiveMin = Mathf.Min(minOrthographicSize, effectiveMax);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireCube(boundsCenter, boundsSize);
+    }
+}
