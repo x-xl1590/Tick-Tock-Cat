@@ -1,5 +1,6 @@
 using System;
 using Game.Alert;
+using Game.Cats.Animation;
 using UnityEngine;
 
 namespace Game.Cats
@@ -9,40 +10,46 @@ namespace Game.Cats
     public sealed class CatAlertController : MonoBehaviour
     {
         private CatController cat;
+        private CatAnimationController animationController;
+        private bool escapeQueued;
 
         /// <summary>
-        /// µ±¾¯ÌèÖµ·¢Éú±ä»¯Ê±´¥·¢£¨UI ¿ÉÒÔ¾İ´Ë¼ÆËã²¢ÏÔÊ¾Ê£Óàµ¹¼ÆÊ±£©¡£
-        /// ²ÎÊı: (µ±Ç°¾¯ÌèÖµ, ¾¯ÌèÉÏÏŞ)
+        /// è­¦æƒ•å€¼å˜åŒ–æ—¶è§¦å‘ã€‚å‚æ•°ä¸ºå½“å‰å€¼å’Œä¸Šé™ã€‚
         /// </summary>
         public event Action<float, float> AlertChanged;
 
         /// <summary>
-        /// ¾¯ÌèÖµ±¬±í£¨µ¹¼ÆÊ±¹éÁã£©Ê±´¥·¢
+        /// è­¦æƒ•å€¼è¾¾åˆ°ä¸Šé™æ—¶è§¦å‘ã€‚
         /// </summary>
         public event Action AlertMaxed;
 
         private void Awake()
         {
             cat = GetComponent<CatController>();
+            animationController = GetComponentInChildren<CatAnimationController>();
         }
-        // ÔÚ CatAlertController.cs ÖĞ¼ÓÈëÒÔÏÂ´úÂë£º
 
         private void OnEnable()
         {
-            // ÊúÆğ¶ú¶ä¼àÌıÈ«·şµÄ´Ì¼¤ĞÅºÅ
             GlobalStimulusBroadcaster.StimulusEmitted += ReceiveStimulus;
         }
 
         private void OnDisable()
         {
-            // Ïú»Ù»òÀë³¡Ê±È¡Ïû¼àÌı£¬·ÀÖ¹ÄÚ´æĞ¹Â©
             GlobalStimulusBroadcaster.StimulusEmitted -= ReceiveStimulus;
+            if (animationController != null)
+            {
+                animationController.AnimationCompleted -= HandleLockedAnimationCompleted;
+            }
         }
+
         private void Update()
         {
-            if (!cat.IsInitialized) return;
+            if (!cat.IsInitialized)
+            {
+                return;
+            }
 
-            // ×´Ì¬ÏŞÖÆ£ºÈç¹ûÒÑ¾­ÔÚ×¼±¸ÌÓÅÜ»òÀë³¡£¬Í£Ö¹×ÔÈ»¼ÆÊ±
             CatStateType currentState = cat.RuntimeState.CurrentState;
             if (currentState == CatStateType.EscapeCountdown ||
                 currentState == CatStateType.Fleeing ||
@@ -51,23 +58,24 @@ namespace Game.Cats
                 return;
             }
 
-            // ¡¾ºËĞÄĞŞ¸Ä¡¿£º¾¯ÌèÖµËæÊ±¼ä×Ô¶¯ÉÏÉı£¬Ä£Äâµ¹¼ÆÊ±Á÷ÊÅ
-            // ×¢£ºËäÈ»ÅäÖÃÀï±äÁ¿ÃûÔİ¶¨Îª alertRecoveryRate£¬µ«´ËÊ±ËüµÄÊµ¼Ê×÷ÓÃÊÇ¡°Ã¿Ãë×ÔÈ»Ôö³¤ÂÊ¡±
-            float naturalIncrease = cat.Definition.AlertRecoveryRate * Time.deltaTime;
-
+            // å½“å‰é…ç½®å­—æ®µåä»ä¸ºæ¢å¤ç‡ï¼Œä½†ç°æœ‰ç©æ³•æŠŠå®ƒä½œä¸ºæ¯ç§’è‡ªç„¶å¢é•¿å€¼ä½¿ç”¨ã€‚
+            float naturalIncrease =
+                cat.Definition.AlertRecoveryRate * Time.deltaTime;
             if (naturalIncrease > 0f)
             {
-                float newAlert = cat.RuntimeState.CurrentAlert + naturalIncrease;
-                ApplyAlertChange(newAlert);
+                ApplyAlertChange(cat.RuntimeState.CurrentAlert + naturalIncrease);
             }
         }
 
         /// <summary>
-        /// ±©Â¶¸øÍâ²¿£¨Ïà»úÏµÍ³¡¢¹ã²¥ÏµÍ³£©µÄÊÜ¼¤½Ó¿Ú
+        /// æ¥æ”¶ç›¸æœºã€å¿«é—¨å’Œé—ªå…‰ç¯ç­‰å¤–éƒ¨åˆºæ¿€ã€‚
         /// </summary>
         public void ReceiveStimulus(StimulusEvent stimulus)
         {
-            if (!cat.IsInitialized) return;
+            if (!cat.IsInitialized)
+            {
+                return;
+            }
 
             CatStateType currentState = cat.RuntimeState.CurrentState;
             if (currentState == CatStateType.EscapeCountdown ||
@@ -76,7 +84,6 @@ namespace Game.Cats
                 return;
             }
 
-            // 1. ¸ù¾İ´Ì¼¤ÀàĞÍ£¬²éÕÒÃô¸Ğ¶È³ËÇø
             float sensitivity = 1f;
             switch (stimulus.Type)
             {
@@ -95,31 +102,56 @@ namespace Game.Cats
                     break;
             }
 
-            // 2. Íâ²¿´Ì¼¤»á½øÒ»²½´ó·ùÔö¼Ó¾¯ÌèÖµ£¨Ïàµ±ÓÚ´ó·ù¿Û³ıµ¹¼ÆÊ±Ê±¼ä£©
             float alertIncrease = stimulus.BaseIntensity * sensitivity;
-            float newAlert = cat.RuntimeState.CurrentAlert + alertIncrease;
-
-            ApplyAlertChange(newAlert);
+            ApplyAlertChange(cat.RuntimeState.CurrentAlert + alertIncrease);
         }
 
-        /// <summary>
-        /// Í³Ò»´¦Àí¾¯ÌèÖµĞ´ÈëÓë±¬±íÅĞ¶¨
-        /// </summary>
         private void ApplyAlertChange(float newAlert)
         {
-            if (cat.RuntimeState.SetAlert(newAlert, cat.Definition.AlertMaximum))
+            if (!cat.RuntimeState.SetAlert(newAlert, cat.Definition.AlertMaximum))
             {
-                // ¹ã²¥ÊıÖµ¸üĞÂ£¬UI »á°Ñ (AlertMaximum - CurrentAlert) »»Ëã³ÉÃëÊıÏÔÊ¾
-                AlertChanged?.Invoke(cat.RuntimeState.CurrentAlert, cat.Definition.AlertMaximum);
+                return;
+            }
 
-                // ±¬±íÅĞ¶¨£¨µ¹¼ÆÊ±¹éÁã£©
-                if (cat.RuntimeState.CurrentAlert >= cat.Definition.AlertMaximum)
+            AlertChanged?.Invoke(
+                cat.RuntimeState.CurrentAlert,
+                cat.Definition.AlertMaximum);
+
+            if (cat.RuntimeState.CurrentAlert >= cat.Definition.AlertMaximum)
+            {
+                AlertMaxed?.Invoke();
+                RequestEscapeCountdown();
+            }
+        }
+
+        private void RequestEscapeCountdown()
+        {
+            // èˆ”æ¯›å’Œä¼¸æ‡’è…°ä¸å¯æ‰“æ–­ï¼šè­¦æƒ•æ»¡åå…ˆæ’é˜Ÿï¼ŒåŠ¨ä½œç»“æŸå†é€ƒç¦»ã€‚
+            if (animationController != null && animationController.IsUninterruptible)
+            {
+                if (!escapeQueued)
                 {
-                    AlertMaxed?.Invoke();
-
-                    // Ç¿ÖÆ´óÄÔÇĞÈëÌÓÅÜ×´Ì¬
-                    cat.TryChangeState(CatStateType.EscapeCountdown);
+                    escapeQueued = true;
+                    animationController.AnimationCompleted +=
+                        HandleLockedAnimationCompleted;
                 }
+
+                return;
+            }
+
+            escapeQueued = false;
+            cat.TryChangeState(CatStateType.EscapeCountdown);
+        }
+
+        private void HandleLockedAnimationCompleted()
+        {
+            animationController.AnimationCompleted -= HandleLockedAnimationCompleted;
+            escapeQueued = false;
+
+            if (cat.IsInitialized &&
+                cat.RuntimeState.CurrentAlert >= cat.Definition.AlertMaximum)
+            {
+                RequestEscapeCountdown();
             }
         }
     }

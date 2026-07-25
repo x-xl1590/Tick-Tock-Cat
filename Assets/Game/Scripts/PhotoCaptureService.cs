@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using System.IO;
 using UnityEngine;
-using Game.Photography;
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Camera))]
 [RequireComponent(typeof(PhotoCameraController))]
@@ -27,7 +26,7 @@ public sealed class PhotoCaptureService : MonoBehaviour
         Path.Combine(Application.persistentDataPath, SanitizePathPart(photoFolderName, "Photos"));
 
     /// <summary>
-    /// Provides the saved PNG path for the future album system.
+    /// 拍照完成后提供 PNG 路径和本次拍摄上下文。
     /// </summary>
     public event Action<string, PhotoContext> PhotoCompleted;
 
@@ -64,7 +63,7 @@ public sealed class PhotoCaptureService : MonoBehaviour
     {
         isCapturing = true;
 
-        // Wait until movement and animation for this frame have finished.
+        // 等待本帧的移动和动画更新结束，确保截图与记录的猫咪状态属于同一时刻。
         yield return new WaitForEndOfFrame();
 
         RenderTexture temporaryTarget = null;
@@ -92,18 +91,24 @@ public sealed class PhotoCaptureService : MonoBehaviour
             photoTexture = new Texture2D(width, height, TextureFormat.RGB24, false);
             photoTexture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
             photoTexture.Apply(false, false);
-            // ================= ��������߼� =================
+            // 在写入照片前记录快门时刻的猫咪状态。
             PhotoContext photoContext = PhotoDetector.AnalyzeScene(photoCamera);
+            photoContext.CaptureTime = capturedAt;
 
-            // 2. д��Ӳ��
+            // PNG 与同名 JSON 放在同一目录，方便相册一起读取。
             Directory.CreateDirectory(PhotoDirectory);
             string filePath = CreateUniquePhotoPath(capturedAt);
             File.WriteAllBytes(filePath, photoTexture.EncodeToPNG());
 
+            PhotoRecord record =
+                PhotoScoringService.CreateRecord(filePath, photoContext);
+            photoContext.Record = record;
+            PhotoRecordStorage.Save(filePath, record);
+
             LastSavedPhotoPath = filePath;
             if (logSavedPath) Debug.Log($"Photo saved to: {filePath}", this);
 
-            // 3. ������������¼� (��·���ͼ����һ�𷢳�ȥ)
+            // 把路径和拍摄结果一起交给结算窗口。
             PhotoCompleted?.Invoke(filePath, photoContext);
         }
         catch (Exception exception)

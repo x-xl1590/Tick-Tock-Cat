@@ -1,51 +1,93 @@
+using System.IO;
+using Game.Photography;
 using UnityEngine;
 using UnityEngine.UI;
-using System.IO;
 
 namespace Game.Album
 {
     [DisallowMultipleComponent]
-    public class AlbumItemView : MonoBehaviour
+    public sealed class AlbumItemView : MonoBehaviour
     {
-        [SerializeField, Tooltip("ÓÃÓÚÏÔÊ¾ÕÕÆ¬µÄ Image ×é¼ş")]
+        [Header("ç…§ç‰‡")]
+        [SerializeField, Tooltip("ç…§ç‰‡ç¼©ç•¥å›¾")]
         private Image photoImage;
 
-        // ¼ÇÂ¼¶¯Ì¬Éú³ÉµÄÌùÍ¼ºÍ¾«Áé£¬ÓÃÓÚºóĞøÏú»Ù
+        [Header("ç›¸å†Œæ–‡æœ¬æ§½ä½")]
+        [SerializeField, Tooltip("æ‹æ‘„æ—¥æœŸå’Œæ—¶é—´")]
+        private Text captureTimeText;
+
+        [SerializeField, Tooltip("ç…§ç‰‡ä¸­æ‰€æœ‰å°çŒ«åç§°")]
+        private Text catNameText;
+
+        [SerializeField, Tooltip("æ•´å¼ ç…§ç‰‡æ€»å¾—åˆ†")]
+        private Text scoreText;
+
+        [SerializeField, Tooltip("ç…§ç‰‡ä¸­æ‰€æœ‰å°çŒ«åŠ¨ä½œ")]
+        private Text actionText;
+
         private Texture2D loadedTexture;
         private Sprite generatedSprite;
 
-        /// <summary>
-        /// ¸ù¾İÎÄ¼şÂ·¾¶¼ÓÔØ²¢ÏÔÊ¾Í¼Æ¬
-        /// </summary>
-        public void Setup(string filePath)
+        public void Setup(string filePath, PhotoRecord record)
         {
-            if (!File.Exists(filePath)) return;
+            if (!File.Exists(filePath))
+            {
+                return;
+            }
 
-            // 1. ¶ÁÈ¡Ó²ÅÌÖĞµÄÍ¼Æ¬×Ö½Ú
+            LoadThumbnail(filePath);
+            DisplayRecord(record);
+        }
+
+        private void LoadThumbnail(string filePath)
+        {
             byte[] fileData = File.ReadAllBytes(filePath);
-
-            // 2. ¼ÓÔØµ½ Texture2D
             loadedTexture = new Texture2D(2, 2);
             loadedTexture.LoadImage(fileData);
 
-            // 3. ×ª»»Îª UI Sprite
             generatedSprite = Sprite.Create(
                 loadedTexture,
-                new Rect(0, 0, loadedTexture.width, loadedTexture.height),
-                new Vector2(0.5f, 0.5f)
-            );
+                new Rect(0f, 0f, loadedTexture.width, loadedTexture.height),
+                new Vector2(0.5f, 0.5f));
 
-            photoImage.sprite = generatedSprite;
+            if (photoImage != null)
+            {
+                photoImage.sprite = generatedSprite;
+            }
         }
 
-        /// <summary>
-        /// µ±Õâ¸ö UI ½Úµã±»Ïú»ÙÊ±£¬±ØĞëÊÖ¶¯ÊÍ·ÅÄÚ´æ
-        /// </summary>
+        private void DisplayRecord(PhotoRecord record)
+        {
+            SetText(captureTimeText, PhotoRecordFormatter.FormatCaptureTime(record));
+            SetText(catNameText, PhotoRecordFormatter.FormatCatNames(record));
+            SetText(scoreText, record == null ? "0" : record.totalScore.ToString());
+            SetText(actionText, PhotoRecordFormatter.FormatActions(record));
+        }
+
         private void OnDestroy()
         {
-            if (photoImage != null) photoImage.sprite = null;
-            if (generatedSprite != null) Destroy(generatedSprite);
-            if (loadedTexture != null) Destroy(loadedTexture);
+            if (photoImage != null)
+            {
+                photoImage.sprite = null;
+            }
+
+            if (generatedSprite != null)
+            {
+                Destroy(generatedSprite);
+            }
+
+            if (loadedTexture != null)
+            {
+                Destroy(loadedTexture);
+            }
+        }
+
+        private static void SetText(Text target, string value)
+        {
+            if (target != null)
+            {
+                target.text = value ?? string.Empty;
+            }
         }
     }
 }

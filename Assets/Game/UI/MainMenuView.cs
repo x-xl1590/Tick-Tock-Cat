@@ -1,36 +1,37 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using Game.Audio;
 
 namespace Game.UI
 {
     [DisallowMultipleComponent]
     public class MainMenuView : MonoBehaviour
     {
-        [Header("Ö÷²Ëµ¥°´Å¥")]
-        [SerializeField, Tooltip("¿ªÊ¼ÓÎÏ·°´Å¥£¨ÇĞ»»µ½ÓÎÍæ³¡¾°£©")]
+        [Header("ä¸»èœå•æŒ‰é’®")]
+        [SerializeField, Tooltip("å¼€å§‹æ¸¸æˆæŒ‰é’®ï¼ˆåˆ‡æ¢åˆ°æ¸¸ç©åœºæ™¯ï¼‰")]
         private Button startButton;
 
-        [SerializeField, Tooltip("´ò¿ªÏà²á°´Å¥")]
+        [SerializeField, Tooltip("æ‰“å¼€ç›¸å†ŒæŒ‰é’®")]
         private Button albumButton;
 
-        [SerializeField, Tooltip("ÍË³öÓÎÏ·°´Å¥")]
+        [SerializeField, Tooltip("é€€å‡ºæ¸¸æˆæŒ‰é’®")]
         private Button exitButton;
 
-        [Header("Ïà²áÃæ°å¿ØÖÆ")]
-        [SerializeField, Tooltip("Ïà²á½çÃæµÄ¸ù½Úµã£¨Panel£©")]
+        [Header("ç›¸å†Œé¢æ¿æ§åˆ¶")]
+        [SerializeField, Tooltip("ç›¸å†Œç•Œé¢çš„æ ¹èŠ‚ç‚¹ï¼ˆPanelï¼‰")]
         private GameObject albumPanel;
 
-        [SerializeField, Tooltip("Ïà²á½çÃæÀïµÄ¹Ø±Õ°´Å¥")]
+        [SerializeField, Tooltip("ç›¸å†Œç•Œé¢é‡Œçš„å…³é—­æŒ‰é’®")]
         private Button closeAlbumButton;
 
-        [Header("³¡¾°ÅäÖÃ")]
-        [SerializeField, Tooltip("ÅÄÕÕ/ÓÎÏ·Ö÷³¡¾°µÄÃû³Æ")]
+        [Header("åœºæ™¯é…ç½®")]
+        [SerializeField, Tooltip("æ‹ç…§/æ¸¸æˆä¸»åœºæ™¯çš„åç§°")]
         private string gameSceneName = "MainGameScene";
 
         private void Start()
         {
-            // ÓÎÏ·Æô¶¯Ê±£¬È·±£Ïà²áÃæ°åÊÇ¹Ø±ÕµÄ
+            // æ¸¸æˆå¯åŠ¨æ—¶ï¼Œç¡®ä¿ç›¸å†Œé¢æ¿æ˜¯å…³é—­çš„
             if (albumPanel != null)
             {
                 albumPanel.SetActive(false);
@@ -39,7 +40,7 @@ namespace Game.UI
 
         private void OnEnable()
         {
-            // °ó¶¨°´Å¥µã»÷ÊÂ¼ş
+            // ç»‘å®šæŒ‰é’®ç‚¹å‡»äº‹ä»¶
             if (startButton != null) startButton.onClick.AddListener(OnStartGameClicked);
             if (albumButton != null) albumButton.onClick.AddListener(OnOpenAlbumClicked);
             if (exitButton != null) exitButton.onClick.AddListener(OnExitGameClicked);
@@ -48,7 +49,7 @@ namespace Game.UI
 
         private void OnDisable()
         {
-            // ½â°óÊÂ¼ş£¬·ÀÖ¹ÄÚ´æĞ¹Â©
+            // è§£ç»‘äº‹ä»¶ï¼Œé˜²æ­¢å†…å­˜æ³„æ¼
             if (startButton != null) startButton.onClick.RemoveListener(OnStartGameClicked);
             if (albumButton != null) albumButton.onClick.RemoveListener(OnOpenAlbumClicked);
             if (exitButton != null) exitButton.onClick.RemoveListener(OnExitGameClicked);
@@ -57,31 +58,34 @@ namespace Game.UI
 
         private void OnStartGameClicked()
         {
-            Debug.Log("[MainMenuView] ÇĞ»»ÖÁÓÎÏ·Ö÷³¡¾°...");
+            Debug.Log("[MainMenuView] åˆ‡æ¢è‡³æ¸¸æˆä¸»åœºæ™¯...");
             SceneManager.LoadScene(gameSceneName);
         }
 
         private void OnOpenAlbumClicked()
         {
-            // ÏÔÊ¾Ïà²áÃæ°å
+            // æ˜¾ç¤ºç›¸å†Œé¢æ¿
             if (albumPanel != null)
             {
                 albumPanel.SetActive(true);
+                AudioManager.Instance.PlayOneShot(AudioCueId.AlbumOpen);
+                AudioManager.Instance.PlayLoop(AudioCueId.AlbumMusic);
             }
         }
 
         private void OnCloseAlbumClicked()
         {
-            // Òş²ØÏà²áÃæ°å
+            // éšè—ç›¸å†Œé¢æ¿
             if (albumPanel != null)
             {
                 albumPanel.SetActive(false);
+                AudioManager.Instance.PlayLoop(AudioCueId.TitleMusic);
             }
         }
 
         private void OnExitGameClicked()
         {
-            Debug.Log("[MainMenuView] ÍË³öÓÎÏ·¡£");
+            Debug.Log("[MainMenuView] é€€å‡ºæ¸¸æˆã€‚");
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

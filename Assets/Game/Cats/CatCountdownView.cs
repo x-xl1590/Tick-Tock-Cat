@@ -1,44 +1,83 @@
 using UnityEngine;
 using TMPro;
 using Game.Cats;
+using Game.Audio;
 
 namespace Game.UI
 {
     [DisallowMultipleComponent]
     public class CatCountdownView : MonoBehaviour
     {
-        [Header("ºËĞÄÒıÓÃ")]
-        [SerializeField, Tooltip("ÍÏÈëÕâÖ»Ã¨ßäµÄ CatAlertController")]
+        [Header("æ ¸å¿ƒå¼•ç”¨")]
+        [SerializeField, Tooltip("æ‹–å…¥è¿™åªçŒ«å’ªçš„ CatAlertController")]
         private CatAlertController alertController;
 
-        [SerializeField, Tooltip("ÍÏÈëÕâÖ»Ã¨ßäµÄ CatController (ÓÃÓÚ¶ÁÈ¡ÅäÖÃ)")]
+        [SerializeField, Tooltip("æ‹–å…¥è¿™åªçŒ«å’ªçš„ CatController (ç”¨äºè¯»å–é…ç½®)")]
         private CatController catController;
 
-        [Header("UI ±íÏÖ")]
-        [SerializeField, Tooltip("ÓÃÓÚÏÔÊ¾Ê±¼äµÄÎÄ±¾×é¼ş (TextMeshPro)")]
+        [Header("UI è¡¨ç°")]
+        [SerializeField, Tooltip("ç”¨äºæ˜¾ç¤ºæ—¶é—´çš„æ–‡æœ¬ç»„ä»¶ (TextMeshPro)")]
         private TMP_Text countdownText;
 
-        [SerializeField, Tooltip("µ¹¼ÆÊ±½áÊøÊ±ÏÔÊ¾µÄÎÄ×Ö")]
-        private string fleeText = "ÌÓÅÜÖĞ!";
+        [SerializeField, Tooltip("å€’è®¡æ—¶ç»“æŸæ—¶æ˜¾ç¤ºçš„æ–‡å­—")]
+        private string fleeText = "é€ƒè·‘ä¸­!";
 
         private RectTransform textRect;
-        private Vector3 originalLocalScale;  // ¼ÇÂ¼³õÊ¼Ëõ·Å
+        private Canvas targetCanvas;
+        private Vector3 originalLocalScale;  // è®°å½•åˆå§‹ç¼©æ”¾
+        private bool hasSavedSorting;
+        private bool originalOverrideSorting;
+        private int originalSortingLayerId;
+        private int originalSortingOrder;
+        private int lastTickSecond = int.MinValue;
+        private bool hasPlayedTimerZero;
+        private bool hasPlayedTimeout;
 
         private void Awake()
         {
+            if (alertController == null)
+            {
+                alertController = GetComponentInParent<CatAlertController>();
+            }
+
+            if (catController == null)
+            {
+                catController = GetComponentInParent<CatController>();
+            }
+
+            if (countdownText == null)
+            {
+                countdownText = GetComponentInChildren<TMP_Text>(true);
+            }
+
+            targetCanvas = GetComponent<Canvas>();
+            if (targetCanvas == null)
+            {
+                targetCanvas = GetComponentInParent<Canvas>();
+            }
+
             if (countdownText != null)
             {
                 textRect = countdownText.rectTransform;
-                originalLocalScale = textRect.localScale;  // ±£´æÔ­Ê¼Ëõ·Å
+                originalLocalScale = textRect.localScale;  // ä¿å­˜åŸå§‹ç¼©æ”¾
             }
         }
 
         private void OnEnable()
         {
+            lastTickSecond = int.MinValue;
+            hasPlayedTimerZero = false;
+            hasPlayedTimeout = false;
+
             if (alertController != null)
             {
                 alertController.AlertChanged += HandleAlertChanged;
                 alertController.AlertMaxed += HandleAlertMaxed;
+            }
+
+            if (catController != null)
+            {
+                catController.StateChanged += HandleCatStateChanged;
             }
         }
 
@@ -49,16 +88,65 @@ namespace Game.UI
                 alertController.AlertChanged -= HandleAlertChanged;
                 alertController.AlertMaxed -= HandleAlertMaxed;
             }
+
+            if (catController != null)
+            {
+                catController.StateChanged -= HandleCatStateChanged;
+            }
+
+            RestoreEntranceSorting();
+        }
+
+        /// <summary>
+        /// å…¥åœºæœŸé—´è®©å€’è®¡æ—¶ Canvas ä¸çŒ«ä¸€èµ·åˆ‡æ¢åˆ°æ …æ åçš„æ’åºã€‚
+        /// åŸæœ‰ Canvas æ’åºä¼šè¢«ä¿å­˜ï¼ŒçŒ«åˆ°è¾¾å‡ºç”Ÿç‚¹ä¸Šæ–¹åå†æ¢å¤ã€‚
+        /// </summary>
+        public void ApplyEntranceHiddenSorting(
+            int sortingLayerId,
+            int sortingOrder)
+        {
+            if (targetCanvas == null)
+            {
+                return;
+            }
+
+            if (!hasSavedSorting)
+            {
+                originalOverrideSorting = targetCanvas.overrideSorting;
+                originalSortingLayerId = targetCanvas.sortingLayerID;
+                originalSortingOrder = targetCanvas.sortingOrder;
+                hasSavedSorting = true;
+            }
+
+            targetCanvas.overrideSorting = true;
+            targetCanvas.sortingLayerID = sortingLayerId;
+            targetCanvas.sortingOrder = sortingOrder;
+        }
+
+        /// <summary>
+        /// æ¢å¤å€’è®¡æ—¶ Canvas åœ¨é¢„åˆ¶ä½“ä¸­åŸæœ¬çš„æ’åºè®¾ç½®ã€‚
+        /// </summary>
+        public void RestoreEntranceSorting()
+        {
+            if (targetCanvas == null || !hasSavedSorting)
+            {
+                return;
+            }
+
+            targetCanvas.overrideSorting = originalOverrideSorting;
+            targetCanvas.sortingLayerID = originalSortingLayerId;
+            targetCanvas.sortingOrder = originalSortingOrder;
+            hasSavedSorting = false;
         }
 
         private void LateUpdate()
         {
             if (textRect == null) return;
 
-            // 1. Ç¿ÖÆÎÄ×Ö²»Ğı×ª
+            // 1. å¼ºåˆ¶æ–‡å­—ä¸æ—‹è½¬
             textRect.rotation = Quaternion.identity;
 
-            // 2. Ö»ĞŞÕı¾µÏñ£ºÈô¸¸ÎïÌåÊÀ½çËõ·ÅÄ³ÖáÎª¸º£¬Ôò¶ÔÓ¦Öá·­×ª±¾µØËõ·Å
+            // 2. åªä¿®æ­£é•œåƒï¼šè‹¥çˆ¶ç‰©ä½“ä¸–ç•Œç¼©æ”¾æŸè½´ä¸ºè´Ÿï¼Œåˆ™å¯¹åº”è½´ç¿»è½¬æœ¬åœ°ç¼©æ”¾
             Vector3 parentSign = new Vector3(
                 Mathf.Sign(transform.lossyScale.x),
                 Mathf.Sign(transform.lossyScale.y),
@@ -72,7 +160,7 @@ namespace Game.UI
             );
         }
 
-        // ---- ÒÔÏÂ²¿·ÖÍêÈ«±£Áô£¬ÎŞÈÎºÎ¸Ä¶¯ ----
+        // æ ¹æ®è­¦æƒ•å€¼å˜åŒ–åˆ·æ–°æ˜¾ç¤ºï¼Œå¹¶åœ¨æ•´æ•°ç§’è¾¹ç•Œæ’­æ”¾æ»´ç­”ã€‚
         private void HandleAlertChanged(float currentAlert, float maxAlert)
         {
             if (catController == null || !catController.IsInitialized || countdownText == null)
@@ -83,6 +171,7 @@ namespace Game.UI
             float timeRemainingSeconds = increaseRate > 0f ? alertRemaining / increaseRate : 0f;
 
             countdownText.text = $"{timeRemainingSeconds:F1}s";
+            PlayCountdownTick(timeRemainingSeconds);
 
             if (timeRemainingSeconds <= 3f)
                 countdownText.color = Color.red;
@@ -97,6 +186,45 @@ namespace Game.UI
                 countdownText.text = fleeText;
                 countdownText.color = Color.red;
             }
+
+            if (!hasPlayedTimerZero)
+            {
+                hasPlayedTimerZero = true;
+                AudioManager.Instance.PlayAtPosition(
+                    AudioCueId.TimerZero,
+                    transform.position);
+            }
+        }
+
+        private void PlayCountdownTick(float timeRemainingSeconds)
+        {
+            int displayedSecond = Mathf.CeilToInt(
+                Mathf.Max(0f, timeRemainingSeconds));
+            if (displayedSecond <= 0 || displayedSecond == lastTickSecond)
+            {
+                return;
+            }
+
+            lastTickSecond = displayedSecond;
+            AudioCueId cue = displayedSecond <= 3
+                ? AudioCueId.UrgentClockTick
+                : AudioCueId.ClockTick;
+            AudioManager.Instance.PlayAtPosition(cue, transform.position);
+        }
+
+        private void HandleCatStateChanged(
+            CatStateType previousState,
+            CatStateType nextState)
+        {
+            if (nextState != CatStateType.Fleeing || hasPlayedTimeout)
+            {
+                return;
+            }
+
+            hasPlayedTimeout = true;
+            AudioManager.Instance.PlayAtPosition(
+                AudioCueId.TimeoutMiss,
+                transform.position);
         }
     }
 }

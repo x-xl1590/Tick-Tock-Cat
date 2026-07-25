@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Cats.Animation;
 using UnityEngine;
 
 namespace Game.Cats.States
@@ -8,10 +9,11 @@ namespace Game.Cats.States
     public sealed class CatStateMachine : MonoBehaviour
     {
         private ICatState currentState;
-        private readonly Dictionary<Type, ICatState> states = new Dictionary<Type, ICatState>();
+        private readonly Dictionary<Type, ICatState> states =
+            new Dictionary<Type, ICatState>();
 
         /// <summary>
-        /// µ±×´Ì¬·¢Éú¸Ä±äÊ±´¥·¢£¬·½±ã UI »òµ÷ÊÔ¹¤¾ß¼àÌı¡£
+        /// çŠ¶æ€å‘ç”Ÿæ”¹å˜æ—¶è§¦å‘ï¼Œæ–¹ä¾¿ UI æˆ–è°ƒè¯•å·¥å…·ç›‘å¬ã€‚
         /// </summary>
         public event Action<ICatState> OnStateChanged;
 
@@ -19,40 +21,71 @@ namespace Game.Cats.States
 
         private void Update()
         {
-            // Ö»ÓĞÔÚ´æÔÚµ±Ç°×´Ì¬Ê±²ÅÖ´ĞĞ¸üĞÂÂß¼­
             currentState?.LogicUpdate(Time.deltaTime);
         }
 
         /// <summary>
-        /// ×¢²áÒ»¸ö×´Ì¬ÊµÀı¡£½¨ÒéÔÚ Awake »ò Start ÖĞÒ»´ÎĞÔ×¢²áËùÓĞ¿ÉÄÜµÄ×´Ì¬¡£
+        /// æ³¨å†Œä¸€ä¸ªçŠ¶æ€å®ä¾‹ã€‚
         /// </summary>
         public void RegisterState(ICatState state)
         {
             Type type = state.GetType();
-            if (!states.ContainsKey(type))
+            if (states.ContainsKey(type))
             {
-                states.Add(type, state);
+                Debug.LogWarning(
+                    $"[CatStateMachine] çŠ¶æ€ {type.Name} å·²å­˜åœ¨ï¼Œè¯·å‹¿é‡å¤æ³¨å†Œã€‚",
+                    this);
+                return;
             }
-            else
-            {
-                Debug.LogWarning($"[CatStateMachine] ×´Ì¬ {type.Name} ÒÑ´æÔÚ£¬ÇëÎğÖØ¸´×¢²á¡£");
-            }
+
+            states.Add(type, CreateAnimationAwareState(state));
         }
 
         /// <summary>
-        /// ÇĞ»»µ½Ö¸¶¨ÀàĞÍµÄ×´Ì¬¡£
+        /// ç°æœ‰ CatController ä»æ³¨å†Œæ—§çŠ¶æ€ç±»å‹ã€‚è¿™é‡Œä¿ç•™åŸç±»å‹ä½œä¸ºç´¢å¼•ï¼Œ
+        /// ä½†åœ¨å­˜åœ¨åŠ¨ç”»æ§åˆ¶å™¨æ—¶æ¢æˆæ”¯æŒåŠ¨ç”»é˜¶æ®µçš„æ–°å®ç°ï¼Œé¿å…ç ´åç°æœ‰è°ƒç”¨ã€‚
         /// </summary>
-        /// <typeparam name="T">ÊµÏÖÁË ICatState µÄ¾ßÌå×´Ì¬Àà</typeparam>
+        private ICatState CreateAnimationAwareState(ICatState state)
+        {
+            if (GetComponentInChildren<CatAnimationController>() == null)
+            {
+                return state;
+            }
+
+            CatController cat = GetComponent<CatController>();
+            if (state is CatIdleState)
+            {
+                return new CatAnimatedIdleState(cat);
+            }
+
+            if (state is CatWalkState)
+            {
+                return new CatAnimatedWalkState(cat);
+            }
+
+            if (state is CatFleeState)
+            {
+                return new CatAnimatedFleeState(cat);
+            }
+
+            return state;
+        }
+
+        /// <summary>
+        /// åˆ‡æ¢åˆ°æŒ‡å®šç±»å‹çš„çŠ¶æ€ã€‚
+        /// </summary>
+        /// <typeparam name="T">å®ç°äº† ICatState çš„å…·ä½“çŠ¶æ€ç±»ã€‚</typeparam>
         public void ChangeState<T>() where T : ICatState
         {
             Type type = typeof(T);
             if (!states.TryGetValue(type, out ICatState nextState))
             {
-                Debug.LogError($"[CatStateMachine] ÊÔÍ¼ÇĞ»»µ½Î´×¢²áµÄ×´Ì¬: {type.Name}");
+                Debug.LogError(
+                    $"[CatStateMachine] è¯•å›¾åˆ‡æ¢åˆ°æœªæ³¨å†Œçš„çŠ¶æ€ï¼š{type.Name}",
+                    this);
                 return;
             }
 
-            // ·ÀÖ¹ÖØ¸´½øÈëÏàÍ¬×´Ì¬£¨³ı·ÇÓĞÌØÊâÂß¼­ÒªÇóÇ¿ÖÆÖØÖÃ£©
             if (currentState == nextState)
             {
                 return;
@@ -61,12 +94,11 @@ namespace Game.Cats.States
             currentState?.Exit();
             currentState = nextState;
             currentState.Enter();
-
             OnStateChanged?.Invoke(currentState);
         }
 
         /// <summary>
-        /// Ç¿ÖÆÇå¿Õµ±Ç°×´Ì¬£¨ÀıÈçÃ¨ßäÒÑ±»Ïú»Ù»òÒÆ³ö³¡¾°Ê±£©
+        /// å¼ºåˆ¶æ¸…ç©ºå½“å‰çŠ¶æ€ï¼Œä¾‹å¦‚çŒ«å’ªå·²è¢«é”€æ¯æˆ–ç§»å‡ºåœºæ™¯æ—¶ã€‚
         /// </summary>
         public void ClearState()
         {

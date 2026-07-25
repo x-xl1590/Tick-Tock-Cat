@@ -1,31 +1,47 @@
 using System.IO;
 using Game.Photography;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Game.UI
 {
     [DisallowMultipleComponent]
-    public class PhotoResultWindow : MonoBehaviour
+    public sealed class PhotoResultWindow : MonoBehaviour
     {
-        [Header("ºËĞÄÒıÓÃ")]
-        [SerializeField, Tooltip("³¡¾°ÖĞµÄÅÄÕÕ·şÎñÄ£¿é")]
+        [Header("æ ¸å¿ƒå¼•ç”¨")]
+        [SerializeField, Tooltip("åœºæ™¯ä¸­çš„æ‹ç…§æœåŠ¡æ¨¡å—")]
         private PhotoCaptureService captureService;
 
-        [SerializeField, Tooltip("Õû¸ö½áËã½çÃæµÄ¸ù½Úµã£¨ÓÃÓÚÕûÌåÒş²Ø/ÏÔÊ¾£©")]
+        [SerializeField, Tooltip("æ•´ä¸ªç»“ç®—ç•Œé¢çš„æ ¹èŠ‚ç‚¹")]
         private GameObject uiRoot;
 
-        [Header("UI ×é¼ş")]
-        [SerializeField, Tooltip("ÓÃÀ´ÏÔÊ¾ÅÄÏÂÕÕÆ¬µÄ UI Image ×é¼ş")]
+        [SerializeField, Tooltip("æ˜¾ç¤ºåˆšæ‹æ‘„ç…§ç‰‡çš„ Image")]
         private Image photoPreview;
 
-        [SerializeField, Tooltip("ÓÃÀ´ÏÔÊ¾ÆÀ¼ÛºÍÃ¨ßä×´Ì¬µÄ Text ×é¼ş")]
-        private Text evaluationText;
-
-        [SerializeField, Tooltip("¹Ø±Õ/¼ÌĞø°´Å¥")]
+        [SerializeField, Tooltip("å…³é—­æˆ–ç»§ç»­æŒ‰é’®")]
         private Button continueButton;
 
-        // ÓÃÓÚÁÙÊ±´æ·Å¼ÓÔØ½øÄÚ´æµÄÍ¼Æ¬£¬¹Ø±ÕÊ±±ØĞëÊÖ¶¯Ïú»ÙÒÔ·ÀÄÚ´æĞ¹Â©
+        [Header("ç»“ç®—æ–‡æœ¬æ§½ä½")]
+        [FormerlySerializedAs("evaluationText")]
+        [SerializeField, Tooltip("ç»“ç®—æ ‡é¢˜ï¼Œä¾‹å¦‚â€œç²¾å½©æŠ“æ‹â€")]
+        private Text resultTitleText;
+
+        [SerializeField, Tooltip("æ‹æ‘„æ—¥æœŸå’Œæ—¶é—´")]
+        private Text captureTimeText;
+
+        [SerializeField, Tooltip("ç…§ç‰‡ä¸­æ‰€æœ‰å°çŒ«åç§°")]
+        private Text catNameText;
+
+        [SerializeField, Tooltip("ç…§ç‰‡ä¸­æ‰€æœ‰å°çŒ«çŠ¶æ€")]
+        private Text catStateText;
+
+        [SerializeField, Tooltip("æ•´å¼ ç…§ç‰‡æ€»å¾—åˆ†")]
+        private Text scoreText;
+
+        [SerializeField, Tooltip("ç…§ç‰‡è¯„çº§")]
+        private Text ratingText;
+
         private Texture2D temporaryTexture;
 
         private void OnEnable()
@@ -34,10 +50,16 @@ namespace Game.UI
             {
                 captureService.PhotoCompleted += ShowResult;
             }
-            continueButton.onClick.AddListener(CloseWindow);
 
-            // ÓÎÏ·Æô¶¯Ê±Ä¬ÈÏÒş²Ø½áËã½çÃæ
-            uiRoot.SetActive(false);
+            if (continueButton != null)
+            {
+                continueButton.onClick.AddListener(CloseWindow);
+            }
+
+            if (uiRoot != null)
+            {
+                uiRoot.SetActive(false);
+            }
         }
 
         private void OnDisable()
@@ -46,105 +68,139 @@ namespace Game.UI
             {
                 captureService.PhotoCompleted -= ShowResult;
             }
-            continueButton.onClick.RemoveListener(CloseWindow);
+
+            if (continueButton != null)
+            {
+                continueButton.onClick.RemoveListener(CloseWindow);
+            }
         }
 
-        /// <summary>
-        /// ÊÕµ½ÅÄÕÕÍê³ÉÊÂ¼ş£¬µ¯³ö½çÃæ
-        /// </summary>
         private void ShowResult(string filePath, PhotoContext context)
         {
-            // 1. ÔİÍ£ÓÎÏ·Ê±¼ä£¨°üÀ¨ËùÓĞÃ¨ßäµÄÒÆ¶¯ºÍµ¹¼ÆÊ±£©
             Time.timeScale = 0f;
-            uiRoot.SetActive(true);
+            if (uiRoot != null)
+            {
+                uiRoot.SetActive(true);
+            }
 
-            // 2. ´ÓÓ²ÅÌ¶ÁÈ¡¸Õ²ÅÅÄÏÂµÄ PNG£¬²¢×ª»¯Îª UI Sprite
             LoadAndDisplayImage(filePath);
 
-            // 3. ½âÎöÕÕÆ¬Êı¾İ²¢Éú³É·´À¡ÎÄ±¾
-            GenerateEvaluationText(context);
+            PhotoRecord record = context.Record;
+            if (record == null)
+            {
+                record = PhotoScoringService.CreateRecord(filePath, context);
+            }
+
+            DisplayRecord(record);
+        }
+
+        private void DisplayRecord(PhotoRecord record)
+        {
+            int catCount = record.cats == null ? 0 : record.cats.Count;
+            string title;
+            if (catCount == 0)
+            {
+                title = "ä»€ä¹ˆéƒ½æ²¡æ‹åˆ°â€¦â€¦";
+            }
+            else if (ContainsAction(record, "PerfectMoment"))
+            {
+                title = "å®Œç¾ç¬é—´ï¼";
+            }
+            else if (AllCatsAreBlurred(record))
+            {
+                title = "æ‹åˆ°äº†æ¨¡ç³Šèº«å½±â€¦â€¦";
+            }
+            else
+            {
+                title = catCount == 1
+                    ? "ç²¾å½©æŠ“æ‹ï¼"
+                    : $"ç²¾å½©åˆå½±ï¼æ‹åˆ°äº† {catCount} åªå°çŒ«";
+            }
+
+            SetText(resultTitleText, title);
+            SetText(captureTimeText, PhotoRecordFormatter.FormatCaptureTime(record));
+            SetText(catNameText, PhotoRecordFormatter.FormatCatNames(record));
+            SetText(catStateText, PhotoRecordFormatter.FormatStates(record));
+            SetText(scoreText, record.totalScore.ToString());
+            SetText(ratingText, record.rating);
+        }
+
+        private static bool ContainsAction(PhotoRecord record, string action)
+        {
+            foreach (PhotoCatRecord cat in record.cats)
+            {
+                if (cat.action == action)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool AllCatsAreBlurred(PhotoRecord record)
+        {
+            foreach (PhotoCatRecord cat in record.cats)
+            {
+                if (!cat.isBlurred)
+                {
+                    return false;
+                }
+            }
+
+            return record.cats.Count > 0;
         }
 
         private void LoadAndDisplayImage(string filePath)
         {
-            if (!File.Exists(filePath)) return;
-
-            // ¶ÁÈ¡ÎÄ¼ş×Ö½Ú
-            byte[] fileData = File.ReadAllBytes(filePath);
-
-            // ´´½¨Ò»¸öÁÙÊ±µÄ Texture2D£¨³ß´çËæ±ãÌî£¬LoadImage »á×Ô¶¯¸²¸ÇÕıÈ·µÄ³ß´ç£©
-            temporaryTexture = new Texture2D(2, 2);
-            temporaryTexture.LoadImage(fileData);
-
-            // ½« Texture2D ×ª»¯Îª UI ¿ÉÒÔÊ¹ÓÃµÄ Sprite
-            Sprite sprite = Sprite.Create(
-                temporaryTexture,
-                new Rect(0, 0, temporaryTexture.width, temporaryTexture.height),
-                new Vector2(0.5f, 0.5f)
-            );
-
-            photoPreview.sprite = sprite;
-        }
-
-        private void GenerateEvaluationText(PhotoContext context)
-        {
-            if (context.CatsInFrame.Count == 0)
+            if (photoPreview == null || !File.Exists(filePath))
             {
-                evaluationText.text = "Ê²Ã´¶¼Ã»ÅÄµ½...\nÏÂ´ÎÒªÃé×¼Ò»µãÅ¶£¡";
                 return;
             }
 
-            string info = $"Ì«°ôÁË£¡×¥ÅÄµ½ÁË {context.CatsInFrame.Count} Ö»Ğ¡Ã¨£¡\n\n";
+            ReleaseLoadedImage();
 
-            foreach (var catInfo in context.CatsInFrame)
-            {
-                info += $"¡¾{catInfo.Cat.Definition.DisplayName}¡¿\n";
-
-                // ¶¯×÷×´Ì¬
-                info += $"µ±Ç°ĞĞÎª: {catInfo.CurrentState}\n";
-
-                // Ãæ»ıÕ¼±È
-                float percentage = catInfo.VisibilityPercentage * 100f;
-                info += $"»­ÃæÕ¼±È: {percentage:F1}%\n";
-
-                // ÍêÕû¶ÈÆÀ¼¶
-                if (catInfo.IsFullyInFrame)
-                {
-                    info += "¹¹Í¼ÆÀ¼Û: ÍêÃÀ£¡È«ÉíÈë¾µ£¡\n\n";
-                }
-                else if (percentage > 50f)
-                {
-                    info += "¹¹Í¼ÆÀ¼Û: ²»´í£¬´ó°ë¸öÉí×Ó¶¼ÔÚ¡£\n\n";
-                }
-                else
-                {
-                    info += "¹¹Í¼ÆÀ¼Û: Ö»ÅÄµ½ÁËÒ»¸öĞ¡½ÇÂä...\n\n";
-                }
-            }
-
-            info += "£¨ÕÕÆ¬Êı¾İÒÑ´ò°ü£¬µÈ´ı´«ÈëÏà²áÏµÍ³£©";
-            evaluationText.text = info;
+            byte[] fileData = File.ReadAllBytes(filePath);
+            temporaryTexture = new Texture2D(2, 2);
+            temporaryTexture.LoadImage(fileData);
+            photoPreview.sprite = Sprite.Create(
+                temporaryTexture,
+                new Rect(0f, 0f, temporaryTexture.width, temporaryTexture.height),
+                new Vector2(0.5f, 0.5f));
         }
 
         private void CloseWindow()
         {
-            // 1. Òş²Ø UI
-            uiRoot.SetActive(false);
+            if (uiRoot != null)
+            {
+                uiRoot.SetActive(false);
+            }
 
-            // 2. ³¹µ×ÇåÀí¶¯Ì¬Éú³ÉµÄÍ¼Æ¬×ÊÔ´£¨¼«ÆäÖØÒª£¬·ñÔòÅÄ¼¸ÕÅÕÕÆ¬ÄÚ´æ¾Í±¬ÁË£©
-            if (photoPreview.sprite != null)
+            ReleaseLoadedImage();
+            Time.timeScale = 1f;
+        }
+
+        private void ReleaseLoadedImage()
+        {
+            if (photoPreview != null && photoPreview.sprite != null)
             {
                 Destroy(photoPreview.sprite);
                 photoPreview.sprite = null;
             }
+
             if (temporaryTexture != null)
             {
                 Destroy(temporaryTexture);
                 temporaryTexture = null;
             }
+        }
 
-            // 3. »Ö¸´ÓÎÏ·Ê±¼ä
-            Time.timeScale = 1f;
+        private static void SetText(Text target, string value)
+        {
+            if (target != null)
+            {
+                target.text = value ?? string.Empty;
+            }
         }
     }
 }

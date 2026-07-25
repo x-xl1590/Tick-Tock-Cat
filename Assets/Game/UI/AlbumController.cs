@@ -1,22 +1,25 @@
+using System;
 using System.IO;
+using Game.Audio;
+using Game.Photography;
 using UnityEngine;
 
 namespace Game.Album
 {
     [DisallowMultipleComponent]
-    public class AlbumController : MonoBehaviour
+    public sealed class AlbumController : MonoBehaviour
     {
-        [Header("ÅäÖÃ")]
-        [SerializeField, Tooltip("±ØĞëÓëÅÄÕÕ³¡¾°ÖĞÅäÖÃµÄÎÄ¼ş¼ĞÃû³ÆÍêÈ«Ò»ÖÂ")]
+        [Header("é…ç½®")]
+        [SerializeField, Tooltip("å¿…é¡»ä¸æ‹ç…§åœºæ™¯ä¸­çš„æ–‡ä»¶å¤¹åç§°ä¸€è‡´")]
         private string photoFolderName = "Photos";
 
-        [SerializeField, Tooltip("µ¥ÕÅÕÕÆ¬µÄ UI Ô¤ÖÆÌå")]
+        [SerializeField, Tooltip("å•å¼ ç…§ç‰‡çš„ UI é¢„åˆ¶ä½“")]
         private AlbumItemView photoItemPrefab;
 
-        [SerializeField, Tooltip("Scroll View ÀïµÄ Content ½Úµã£¨¹ÒÔØÁË GridLayoutGroup£©")]
+        [SerializeField, Tooltip("Scroll View çš„ Content èŠ‚ç‚¹")]
         private Transform contentContainer;
 
-        [SerializeField, Tooltip("µ±Ã»ÓĞÕÕÆ¬Ê±ÏÔÊ¾µÄÌáÊ¾ÎÄ×Ö½Úµã")]
+        [SerializeField, Tooltip("æ²¡æœ‰ç…§ç‰‡æ—¶æ˜¾ç¤ºçš„æç¤ºèŠ‚ç‚¹")]
         private GameObject emptyStatePrompt;
 
         private void OnEnable()
@@ -26,46 +29,73 @@ namespace Game.Album
 
         private void LoadAlbum()
         {
+            if (contentContainer == null || photoItemPrefab == null)
+            {
+                Debug.LogWarning("[AlbumController] ç¼ºå°‘ç›¸å†Œæ¡ç›®æˆ– Content å¼•ç”¨ã€‚", this);
+                return;
+            }
+
             foreach (Transform child in contentContainer)
             {
                 Destroy(child.gameObject);
             }
-            // 1. »ñÈ¡³Ö¾Ã»¯Êı¾İÂ·¾¶
-            string directory = Path.Combine(Application.persistentDataPath, photoFolderName);
 
-            // 2. ¼ì²éÎÄ¼ş¼ĞÊÇ·ñ´æÔÚ
+            string directory = Path.Combine(
+                Application.persistentDataPath,
+                photoFolderName);
+
             if (!Directory.Exists(directory))
             {
-                emptyStatePrompt.SetActive(true);
+                SetEmptyState(true);
                 return;
             }
 
-            // 3. »ñÈ¡ËùÓĞ .png ½áÎ²µÄÎÄ¼şÂ·¾¶
             string[] files = Directory.GetFiles(directory, "*.png");
-
             if (files.Length == 0)
             {
-                emptyStatePrompt.SetActive(true);
+                SetEmptyState(true);
                 return;
             }
 
-            emptyStatePrompt.SetActive(false);
+            SetEmptyState(false);
+            Array.Sort(
+                files,
+                (left, right) =>
+                    File.GetLastWriteTimeUtc(right)
+                        .CompareTo(File.GetLastWriteTimeUtc(left)));
 
-            // 4. µ¹Ğò±éÀúÎÄ¼ş£¨ÈÃ×îĞÂÅÄµÄÕÕÆ¬ÏÔÊ¾ÔÚÏà²á×îÇ°Ãæ£©
-            for (int i = files.Length - 1; i >= 0; i--)
+            foreach (string filePath in files)
             {
-                // ÊµÀı»¯Ô¤ÖÆÌåµ½ Content ½ÚµãÏÂ
-                AlbumItemView itemView = Instantiate(photoItemPrefab, contentContainer);
-                itemView.Setup(files[i]);
+                PhotoRecord record;
+                if (!PhotoRecordStorage.TryLoad(filePath, out record))
+                {
+                    record = PhotoRecordStorage.CreateLegacyFallback(filePath);
+                }
+
+                AlbumItemView itemView =
+                    Instantiate(photoItemPrefab, contentContainer);
+                itemView.Setup(filePath, record);
+
+                // å…¼å®¹å½“å‰å¤„äºå…³é—­çŠ¶æ€çš„ PhotoItem é¢„åˆ¶ä½“ã€‚
+                itemView.gameObject.SetActive(true);
+            }
+
+            // ç›¸å†Œæ¡ç›®ç›®å‰åŒå¸§ç”Ÿæˆï¼Œåªæ’­æ”¾ä¸€æ¬¡è½»å¾®çš„ç…§ç‰‡è½ä½å£°ã€‚
+            AudioManager.Instance.PlayDelayed(
+                AudioCueId.AlbumPhotoReveal,
+                0.15f);
+        }
+
+        private void SetEmptyState(bool visible)
+        {
+            if (emptyStatePrompt != null)
+            {
+                emptyStatePrompt.SetActive(visible);
             }
         }
 
-        /// <summary>
-        /// Ìá¹©¸ø UI °´Å¥·µ»ØÖ÷³¡¾°µÄ½Ó¿Ú
-        /// </summary>
         public void ReturnToGame()
         {
-            // ÕâÀïÌæ»»³ÉÄãµÄÖ÷³¡¾°Ãû×Ö
             UnityEngine.SceneManagement.SceneManager.LoadScene("MainGameScene");
         }
     }

@@ -6,23 +6,27 @@ using UnityEngine;
 namespace Game.Photography
 {
     /// <summary>
-    /// ¼ÇÂ¼µ¥Ö»±»ÅÄµ½µÄÃ¨ßäµÄ¾ßÌåĞÅÏ¢
+    /// è®°å½•å•åªè¢«æ‹åˆ°çš„çŒ«å’ªçš„å…·ä½“ä¿¡æ¯
     /// </summary>
     public class PhotographedCat
     {
         public CatController Cat;
-        public CatStateType CurrentState;  // ÅÄÏÂË²¼äµÄ×´Ì¬£¨ÈçÔÚ·¢´ô»¹ÊÇ±¼ÅÜ£©
-        public Rect ViewportRect;          // Ã¨ßäÔÚÕÕÆ¬ÖĞµÄÏà¶ÔÎ»ÖÃºÍ´óĞ¡ (0~1)
-        public float VisibilityPercentage; // Ã¨ßäÔÚ»­ÃæÄÚµÄÍêÕû¶È (0~1)
-        public bool IsFullyInFrame;        // ÊÇ·ñÍêÈ«ÔÚ»­ÃæÄÚ£¨Î´±»Ïà¿òÇĞ¶Ï£©
+        public CatStateType CurrentState;  // æ‹ä¸‹ç¬é—´çš„çŠ¶æ€ï¼ˆå¦‚åœ¨å‘å‘†è¿˜æ˜¯å¥”è·‘ï¼‰
+        public string ActionTag;            // åŠ¨ç”»åŠ¨ä½œï¼ˆå¦‚èˆ”æ¯›ã€ä¼¸æ‡’è…°ã€è·³è·ƒï¼‰
+        public Rect ViewportRect;          // çŒ«å’ªåœ¨ç…§ç‰‡ä¸­çš„ç›¸å¯¹ä½ç½®å’Œå¤§å° (0~1)
+        public float VisibilityPercentage; // çŒ«å’ªåœ¨ç”»é¢å†…çš„å®Œæ•´åº¦ (0~1)
+        public bool IsFullyInFrame;        // æ˜¯å¦å®Œå…¨åœ¨ç”»é¢å†…ï¼ˆæœªè¢«ç›¸æ¡†åˆ‡æ–­ï¼‰
+        public bool IsBlurred;             // ç¨€æœ‰çŒ«åœ¨å¿«é—¨ç¬é—´æ˜¯å¦å¤„äºæ¨¡ç³ŠçŠ¶æ€
+        public float ScoreMultiplier = 1f; // æ‹æ‘„çŠ¶æ€å¯¹è¯¥çŒ«æœ€ç»ˆå¾—åˆ†çš„å€ç‡
     }
 
     /// <summary>
-    /// ¼ÇÂ¼µ¥´Î¿ìÃÅ²úÉúµÄËùÓĞ³¡¾°Êı¾İ
+    /// è®°å½•å•æ¬¡å¿«é—¨äº§ç”Ÿçš„æ‰€æœ‰åœºæ™¯æ•°æ®
     /// </summary>
     public class PhotoContext
     {
         public DateTime CaptureTime;
         public List<PhotographedCat> CatsInFrame = new List<PhotographedCat>();
+        public PhotoRecord Record;
     }
 }

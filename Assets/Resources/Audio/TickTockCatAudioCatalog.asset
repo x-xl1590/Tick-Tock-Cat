@@ -1,0 +1,285 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9efc059534d34b85b03e6f207c613617, type: 3}
+  m_Name: TickTockCatAudioCatalog
+  m_EditorClassIdentifier: 
+  cues:
+  - id: 0
+    sourceId: AUDIO-ALL-01
+    displayName: 固定机位环境底噪
+    category: 2
+    clips:
+    - {fileID: 8300000, guid: 7491518d994f4ffe96758b2087bf971f, type: 3}
+    volume: 0.22
+    loop: 1
+    minimumInterval: 0
+    spatialBlend: 0
+  - id: 1
+    sourceId: AUDIO-ALL-02
+    displayName: 普通机械滴答
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 2e379c7a35874fabbc55de197c65a142, type: 3}
+    volume: 0.32
+    loop: 0
+    minimumInterval: 0.08
+    spatialBlend: 0
+  - id: 2
+    sourceId: AUDIO-ALL-03
+    displayName: 最后3秒急促滴答
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 3354918440ce4bb8935edfb01a4b89a3, type: 3}
+    volume: 0.32
+    loop: 0
+    minimumInterval: 0.03
+    spatialBlend: 0
+  - id: 3
+    sourceId: AUDIO-ALL-04
+    displayName: 归零落点
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 8ceed6d6532f4a6da66e064f1c93a3c7, type: 3}
+    volume: 0.45
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 0
+  - id: 4
+    sourceId: AUDIO-ALL-05
+    displayName: 相机快门
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 0e9c2ff711044afea47d5c9563d5036b, type: 3}
+    volume: 0.75
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 0
+  - id: 5
+    sourceId: AUDIO-ALL-06
+    displayName: 普通拍到
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: f692dbe660f148fc8ed365d046b8622b, type: 3}
+    volume: 0.45
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 0
+  - id: 6
+    sourceId: AUDIO-ALL-07
+    displayName: 拍空或框外
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: d86c8c0c52d443979a72a8d7c3a0c0ba, type: 3}
+    volume: 0.35
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 0
+  - id: 7
+    sourceId: AUDIO-ALL-08
+    displayName: 超时错过
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: b59c568015cf40ab9908f817b394381a, type: 3}
+    volume: 0.35
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 0
+  - id: 8
+    sourceId: AUDIO-ALL-09
+    displayName: 最佳瞬间
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: be6f96753a0f484e9a93ecf914897078, type: 3}
+    volume: 0.4
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 0
+  - id: 9
+    sourceId: AUDIO-ALL-10
+    displayName: 下一轮转场
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 4f07ddebaa9644ae8685157ca5e9fcc4, type: 3}
+    volume: 0.45
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 0
+  - id: 10
+    sourceId: AUDIO-ALL-11
+    displayName: 按钮点击
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 7bdfba44a8154ddfa9336ca4dc54aee6, type: 3}
+    volume: 0.32
+    loop: 0
+    minimumInterval: 0.03
+    spatialBlend: 0
+  - id: 11
+    sourceId: AUDIO-ALL-12
+    displayName: 按钮悬停
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 96ffb0c1cbd54e139c4b192be789cfe6, type: 3}
+    volume: 0.18
+    loop: 0
+    minimumInterval: 0.08
+    spatialBlend: 0
+  - id: 12
+    sourceId: AUDIO-S00-01
+    displayName: 标题页音乐
+    category: 1
+    clips:
+    - {fileID: 8300000, guid: 9f919c4e6af144e7a5b8da19c15ce033, type: 3}
+    volume: 0.35
+    loop: 1
+    minimumInterval: 0
+    spatialBlend: 0
+  - id: 13
+    sourceId: AUDIO-S01-01
+    displayName: 橘猫入场提示
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: a65dcafdc8994c55bbdf924aceea82b0, type: 3}
+    volume: 0.35
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 1
+  - id: 14
+    sourceId: AUDIO-S01-02
+    displayName: 橘猫脚步
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: e925e8598e444c2fbb5cbfd8a3034724, type: 3}
+    volume: 0.18
+    loop: 0
+    minimumInterval: 0.08
+    spatialBlend: 1
+  - id: 15
+    sourceId: AUDIO-S01-03
+    displayName: 橘猫轻叫
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: de364b82f5814bb39b7fc08b5dea61e3, type: 3}
+    volume: 0.35
+    loop: 0
+    minimumInterval: 2
+    spatialBlend: 1
+  - id: 16
+    sourceId: AUDIO-S02-01
+    displayName: 阴影预兆
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: da394bd17af549d989ea19471182e94a, type: 3}
+    volume: 0.3
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 1
+  - id: 17
+    sourceId: AUDIO-S02-02
+    displayName: 黑猫快速穿过
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: e1d8f792b57f48b389e0ae99d70a3b90, type: 3}
+    volume: 0.35
+    loop: 0
+    minimumInterval: 0.1
+    spatialBlend: 1
+  - id: 18
+    sourceId: AUDIO-S02-03
+    displayName: 黑猫快步
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 2d45209c6d914105b69b9fbd21a695ab, type: 3}
+    volume: 0.16
+    loop: 0
+    minimumInterval: 0.06
+    spatialBlend: 1
+  - id: 19
+    sourceId: AUDIO-S02-04
+    displayName: 黑猫离场
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 90d2b6d18bca4b9a947540a086973e1b, type: 3}
+    volume: 0.25
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 1
+  - id: 20
+    sourceId: AUDIO-S03-01
+    displayName: 终局猫入场
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: c93cb299796e4637926199b6879f8205, type: 3}
+    volume: 0.28
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 1
+  - id: 21
+    sourceId: AUDIO-S03-02
+    displayName: 回眸前预兆
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 899b249da99045a183c0aa4089dfac46, type: 3}
+    volume: 0.28
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 1
+  - id: 22
+    sourceId: AUDIO-S03-03
+    displayName: 回眸窗口泛音
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: a7baccd69b814df2be2c8fa87fe20848, type: 3}
+    volume: 0.18
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 1
+  - id: 23
+    sourceId: AUDIO-S03-04
+    displayName: 终局猫离场
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 29f7824fe41d41daae64ab832aa9026c, type: 3}
+    volume: 0.25
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 1
+  - id: 24
+    sourceId: AUDIO-S04-01
+    displayName: 相册打开
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: e3c251cc12e740748fe8a03ceb7a1d49, type: 3}
+    volume: 0.4
+    loop: 0
+    minimumInterval: 0.2
+    spatialBlend: 0
+  - id: 25
+    sourceId: AUDIO-S04-02
+    displayName: 照片逐张显现
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 3b9cbb896c2242d09cabc51c5c760bca, type: 3}
+    volume: 0.28
+    loop: 0
+    minimumInterval: 0.12
+    spatialBlend: 0
+  - id: 26
+    sourceId: AUDIO-S04-03
+    displayName: 相册收束音乐
+    category: 1
+    clips:
+    - {fileID: 8300000, guid: 6f2bf13561a24d5e9542b7da09410b38, type: 3}
+    volume: 0.3
+    loop: 1
+    minimumInterval: 0
+    spatialBlend: 0

@@ -22,6 +22,8 @@ public sealed class PhotoCameraController : MonoBehaviour
     [SerializeField, Min(0.01f)] private float maxOrthographicSize = 7.5f;
 
     [Header("World Bounds")]
+    [SerializeField, Tooltip("指定后会自动使用该背景的世界边界，避免手动尺寸与背景不一致")]
+    private SpriteRenderer sceneBoundsRenderer;
     [SerializeField] private Vector2 boundsCenter = Vector2.zero;
     [SerializeField] private Vector2 boundsSize = new Vector2(30f, 18f);
 
@@ -59,10 +61,11 @@ public sealed class PhotoCameraController : MonoBehaviour
             return;
         }
 
-        // 初始化为全局观测模式
+        // 初始化为全局观测模式，但仍必须遵守背景边界。
         isPhotoMode = false;
-        targetOrthographicSize = observationSize;
-        targetPosition = new Vector3(boundsCenter.x, boundsCenter.y, transform.position.z);
+        GetActiveBounds(out Vector2 activeCenter, out _);
+        targetOrthographicSize = GetClampedObservationSize();
+        targetPosition = new Vector3(activeCenter.x, activeCenter.y, transform.position.z);
 
         // 游戏一开始直接硬切到全局视角，不需要平滑过渡
         photoCamera.orthographicSize = targetOrthographicSize;
@@ -92,9 +95,10 @@ public sealed class PhotoCameraController : MonoBehaviour
         }
         else
         {
-            // 观测模式：目标值强制回到全局中心和全局大小
-            targetOrthographicSize = observationSize;
-            targetPosition = new Vector3(boundsCenter.x, boundsCenter.y, transform.position.z);
+            // 观测模式同样不能超出背景，避免启动后把画面拉得过远。
+            GetActiveBounds(out Vector2 activeCenter, out _);
+            targetOrthographicSize = GetClampedObservationSize();
+            targetPosition = new Vector3(activeCenter.x, activeCenter.y, transform.position.z);
         }
 
         // 无论在哪种模式，相机都向着目标值平滑移动（Lerp）
@@ -157,15 +161,20 @@ public sealed class PhotoCameraController : MonoBehaviour
 
         float halfHeight = targetOrthographicSize;
         float halfWidth = halfHeight * photoCamera.aspect;
-        Vector2 halfBounds = boundsSize * 0.5f;
+        GetActiveBounds(out Vector2 activeCenter, out Vector2 activeSize);
+        Vector2 halfBounds = activeSize * 0.5f;
 
-        float minX = boundsCenter.x - halfBounds.x + halfWidth;
-        float maxX = boundsCenter.x + halfBounds.x - halfWidth;
-        float minY = boundsCenter.y - halfBounds.y + halfHeight;
-        float maxY = boundsCenter.y + halfBounds.y - halfHeight;
+        float minX = activeCenter.x - halfBounds.x + halfWidth;
+        float maxX = activeCenter.x + halfBounds.x - halfWidth;
+        float minY = activeCenter.y - halfBounds.y + halfHeight;
+        float maxY = activeCenter.y + halfBounds.y - halfHeight;
 
-        targetPosition.x = minX <= maxX ? Mathf.Clamp(targetPosition.x, minX, maxX) : boundsCenter.x;
-        targetPosition.y = minY <= maxY ? Mathf.Clamp(targetPosition.y, minY, maxY) : boundsCenter.y;
+        targetPosition.x = minX <= maxX
+            ? Mathf.Clamp(targetPosition.x, minX, maxX)
+            : activeCenter.x;
+        targetPosition.y = minY <= maxY
+            ? Mathf.Clamp(targetPosition.y, minY, maxY)
+            : activeCenter.y;
     }
 
     private void SmoothTransitionToTarget()
@@ -184,17 +193,39 @@ public sealed class PhotoCameraController : MonoBehaviour
     private void GetEffectiveZoomLimits(out float effectiveMin, out float effectiveMax)
     {
         float safeAspect = Mathf.Max(0.01f, photoCamera.aspect);
-        float maximumSizeForHeight = boundsSize.y * 0.5f;
-        float maximumSizeForWidth = boundsSize.x * 0.5f / safeAspect;
+        GetActiveBounds(out _, out Vector2 activeSize);
+        float maximumSizeForHeight = activeSize.y * 0.5f;
+        float maximumSizeForWidth = activeSize.x * 0.5f / safeAspect;
         float maximumSizeThatFits = Mathf.Max(0.01f, Mathf.Min(maximumSizeForHeight, maximumSizeForWidth));
 
         effectiveMax = Mathf.Min(maxOrthographicSize, maximumSizeThatFits);
         effectiveMin = Mathf.Min(minOrthographicSize, effectiveMax);
     }
 
+    private float GetClampedObservationSize()
+    {
+        GetEffectiveZoomLimits(out float effectiveMin, out float effectiveMax);
+        return Mathf.Clamp(observationSize, effectiveMin, effectiveMax);
+    }
+
+    private void GetActiveBounds(out Vector2 activeCenter, out Vector2 activeSize)
+    {
+        if (sceneBoundsRenderer != null)
+        {
+            Bounds rendererBounds = sceneBoundsRenderer.bounds;
+            activeCenter = rendererBounds.center;
+            activeSize = rendererBounds.size;
+            return;
+        }
+
+        activeCenter = boundsCenter;
+        activeSize = boundsSize;
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireCube(boundsCenter, boundsSize);
+        GetActiveBounds(out Vector2 activeCenter, out Vector2 activeSize);
+        Gizmos.DrawWireCube(activeCenter, activeSize);
     }
 }

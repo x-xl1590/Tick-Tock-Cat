@@ -1,24 +1,26 @@
 using System.Collections.Generic;
+using Game.Cats;
+using Game.Cats.Animation;
 using UnityEngine;
 
 namespace Game.Photography
 {
     public static class PhotoDetector
     {
-        // Î¬»¤µ±Ç°³¡¾°ÖĞËùÓĞ¿É±»ÅÄÉãµÄÖ÷Ìå
+        // ç»´æŠ¤å½“å‰åœºæ™¯ä¸­æ‰€æœ‰å¯è¢«æ‹æ‘„çš„ä¸»ä½“
         private static readonly HashSet<PhotoSubject> activeSubjects = new HashSet<PhotoSubject>();
 
         public static void RegisterSubject(PhotoSubject subject) => activeSubjects.Add(subject);
         public static void UnregisterSubject(PhotoSubject subject) => activeSubjects.Remove(subject);
 
         /// <summary>
-        /// ·ÖÎöµ±Ç°Ïà»úµÄÊÓÒ°£¬·µ»ØÕÕÆ¬ÄÚÈİÉÏÏÂÎÄ
+        /// åˆ†æå½“å‰ç›¸æœºçš„è§†é‡ï¼Œè¿”å›ç…§ç‰‡å†…å®¹ä¸Šä¸‹æ–‡
         /// </summary>
         public static PhotoContext AnalyzeScene(Camera photoCamera)
         {
             PhotoContext context = new PhotoContext { CaptureTime = System.DateTime.Now };
 
-            // Ïà»úµÄ±ê×¼ÊÓ¿Ú·¶Î§Ê¼ÖÕÊÇ (0,0) µ½ (1,1)
+            // ç›¸æœºçš„æ ‡å‡†è§†å£èŒƒå›´å§‹ç»ˆæ˜¯ (0,0) åˆ° (1,1)
             Rect cameraViewport = new Rect(0f, 0f, 1f, 1f);
 
             foreach (var subject in activeSubjects)
@@ -27,7 +29,7 @@ namespace Game.Photography
 
                 Bounds bounds = subject.BoundsCollider.bounds;
 
-                // 1. ½«Ã¨ßäÔÚÊÀ½ç×ø±êÖĞµÄ°üÎ§ºĞ£¬×ª»»³ÉÏà»úµÄÊÓ¿Ú×ø±ê (0~1)
+                // 1. å°†çŒ«å’ªåœ¨ä¸–ç•Œåæ ‡ä¸­çš„åŒ…å›´ç›’ï¼Œè½¬æ¢æˆç›¸æœºçš„è§†å£åæ ‡ (0~1)
                 Vector3 minViewport = photoCamera.WorldToViewportPoint(bounds.min);
                 Vector3 maxViewport = photoCamera.WorldToViewportPoint(bounds.max);
 
@@ -38,23 +40,38 @@ namespace Game.Photography
                     maxViewport.y - minViewport.y
                 );
 
-                // 2. ¼ÆËãÃ¨ßäµÄÊÓ¿Ú¾ØĞÎÓëÏà»úÏà¿òµÄÖØµşÃæ»ı
+                // 2. è®¡ç®—çŒ«å’ªçš„è§†å£çŸ©å½¢ä¸ç›¸æœºç›¸æ¡†çš„é‡å é¢ç§¯
                 float intersectionArea = CalculateIntersectionArea(catViewportRect, cameraViewport);
                 float catTotalArea = catViewportRect.width * catViewportRect.height;
 
-                // ·ÀÖ¹³ıÒÔ 0 µÄÒì³£
+                // é˜²æ­¢é™¤ä»¥ 0 çš„å¼‚å¸¸
                 float visibility = catTotalArea > 0f ? intersectionArea / catTotalArea : 0f;
 
-                // 3. ÅĞ¶¨Èë¾µÌõ¼ş (ÀıÈç£ºÖÁÉÙÓĞ 15% µÄÉíÌåÔÚ»­ÃæÄÚ²ÅËãÅÄµ½)
+                // 3. åˆ¤å®šå…¥é•œæ¡ä»¶ (ä¾‹å¦‚ï¼šè‡³å°‘æœ‰ 15% çš„èº«ä½“åœ¨ç”»é¢å†…æ‰ç®—æ‹åˆ°)
                 if (visibility > 0.15f)
                 {
+                    CatAnimationController animationController =
+                        subject.Cat.GetComponentInChildren<CatAnimationController>();
+                    RareCatPhotoWindow rareCatPhotoWindow =
+                        subject.Cat.GetComponentInChildren<RareCatPhotoWindow>();
+
                     PhotographedCat photoCat = new PhotographedCat
                     {
                         Cat = subject.Cat,
                         CurrentState = subject.Cat.RuntimeState.CurrentState,
+                        ActionTag = rareCatPhotoWindow != null
+                            ? rareCatPhotoWindow.CaptureActionTag
+                            : animationController != null
+                                ? animationController.CurrentActionTag
+                                : subject.Cat.RuntimeState.CurrentState.ToString(),
                         ViewportRect = catViewportRect,
                         VisibilityPercentage = visibility,
-                        IsFullyInFrame = visibility >= 0.99f
+                        IsFullyInFrame = visibility >= 0.99f,
+                        IsBlurred = rareCatPhotoWindow != null &&
+                                    rareCatPhotoWindow.IsBlurred,
+                        ScoreMultiplier = rareCatPhotoWindow != null
+                            ? rareCatPhotoWindow.CaptureScoreMultiplier
+                            : 1f
                     };
 
                     context.CatsInFrame.Add(photoCat);
@@ -65,7 +82,7 @@ namespace Game.Photography
         }
 
         /// <summary>
-        /// ¼ÆËãÁ½¸ö¾ØĞÎµÄ½»¼¯Ãæ»ı
+        /// è®¡ç®—ä¸¤ä¸ªçŸ©å½¢çš„äº¤é›†é¢ç§¯
         /// </summary>
         private static float CalculateIntersectionArea(Rect a, Rect b)
         {

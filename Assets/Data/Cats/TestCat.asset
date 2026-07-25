@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: TestCat
   m_EditorClassIdentifier: 
   catId: test_cat
-  displayName: "\u6D4B\u8BD5\u5C0F\u732B"
-  prefab: {fileID: 0}
+  displayName: "\u8004\u800B"
+  prefab: {fileID: 6880344453866186034, guid: e43e3168c1fe99348898cad22b6c38c2, type: 3}
   portrait: {fileID: 0}
   moveSpeed: 1.5
   minIdleDuration: 1.5
