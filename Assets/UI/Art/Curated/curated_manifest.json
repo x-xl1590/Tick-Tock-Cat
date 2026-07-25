@@ -1,0 +1,1303 @@
+{
+  "created_at": "2026-07-25T04:14:37+08:00",
+  "source_manifest": "D:\\Backup\\Documents\\GitHub\\Tick-Tock-Cat\\Assets\\UI\\ArtPipelineLogs~\\20260725_034903\\manifest.json",
+  "destination_root": "D:\\Backup\\Documents\\GitHub\\Tick-Tock-Cat\\Assets\\UI\\Art\\Curated",
+  "selection_count": 76,
+  "copied_count": 76,
+  "failure_count": 0,
+  "failures": [],
+  "assets": [
+    {
+      "asset_path": "Assets/UI/Art/Curated/Backgrounds/ui_bg_start_meadow.png",
+      "role": "start_background",
+      "review_note": "1920x1280; crop or cover at 16:9.",
+      "source_document": "封面.psd",
+      "source_layer_index": 1,
+      "source_layer_path": "1",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1280
+      },
+      "width": 1920,
+      "height": 1280,
+      "sha256": "353b8f16e741324b17ea18535d4ca6a0e5a59f0f5f17c0c2b691b8d9f19a5401"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_menu_pink.png",
+      "role": "menu_button_background",
+      "review_note": "Use TMP for the label.",
+      "source_document": "封面.psd",
+      "source_layer_index": 2,
+      "source_layer_path": "2",
+      "source_bounds": {
+        "left": 1316,
+        "top": 563,
+        "right": 1908,
+        "bottom": 723
+      },
+      "width": 592,
+      "height": 160,
+      "sha256": "a7977a2e99ce34e18f5b51daba9baa4db721ddc61dfc5d61297c5f00a86d2a28"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Branding/ui_logo_tick_tock_cat.png",
+      "role": "game_logo",
+      "review_note": "",
+      "source_document": "封面.psd",
+      "source_layer_index": 10,
+      "source_layer_path": "6",
+      "source_bounds": {
+        "left": 38,
+        "top": 72,
+        "right": 942,
+        "bottom": 380
+      },
+      "width": 904,
+      "height": 308,
+      "sha256": "40be09ae2e9bf8896073004e3dae541a3f0300ca926a14b9a60976b543fb21d4"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/PhotoResult/ui_panel_photo_result_base.png",
+      "role": "photo_result_base",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 2,
+      "source_layer_path": "矩形 1",
+      "source_bounds": {
+        "left": 223,
+        "top": 70,
+        "right": 1695,
+        "bottom": 1009
+      },
+      "width": 1472,
+      "height": 939,
+      "sha256": "138fedb751eefa87ea9bd278dd38c75374b16c418d67a85394efeff690d42b03"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/PhotoResult/ui_frame_photo_result_cats.png",
+      "role": "photo_result_frame",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 3,
+      "source_layer_path": "图层 1",
+      "source_bounds": {
+        "left": 237,
+        "top": 42,
+        "right": 1676,
+        "bottom": 1005
+      },
+      "width": 1439,
+      "height": 963,
+      "sha256": "be7533233f2d05fb11ba68423733edaedc0acbcb44385cac2bd79be4d631ec35"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/PhotoResult/ui_placeholder_photo.png",
+      "role": "photo_placeholder",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 4,
+      "source_layer_path": "矩形 3",
+      "source_bounds": {
+        "left": 478,
+        "top": 170,
+        "right": 1446,
+        "bottom": 712
+      },
+      "width": 968,
+      "height": 542,
+      "sha256": "471a9bf16cbecb02d578d0d06fe0d9e592e87b2c17e8428e118e8ede622f285e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/PhotoResult/ui_panel_photo_caption.png",
+      "role": "photo_caption_panel",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 5,
+      "source_layer_path": "矩形 4",
+      "source_bounds": {
+        "left": 298,
+        "top": 818,
+        "right": 1063,
+        "bottom": 897
+      },
+      "width": 765,
+      "height": 79,
+      "sha256": "1ef64db703e31adc3bfd7e7ce686ebc22094f4c79d4f578d4c263d6a37152cd9"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_option_small_a.png",
+      "role": "option_button",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 6,
+      "source_layer_path": "矩形 5",
+      "source_bounds": {
+        "left": 347,
+        "top": 728,
+        "right": 552,
+        "bottom": 789
+      },
+      "width": 205,
+      "height": 61,
+      "sha256": "64e5b56fcba798ccfb2758c13d8b0c82092c77f908fa399585e8aa112eeacf62"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_option_small_b.png",
+      "role": "option_button",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 7,
+      "source_layer_path": "矩形 6",
+      "source_bounds": {
+        "left": 562,
+        "top": 728,
+        "right": 768,
+        "bottom": 791
+      },
+      "width": 206,
+      "height": 63,
+      "sha256": "1453deafe16a00e987b89ff7a79e1ac994cab5eded56ec4e307a60906ceab8b0"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_option_small_c.png",
+      "role": "option_button",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 8,
+      "source_layer_path": "矩形 7",
+      "source_bounds": {
+        "left": 778,
+        "top": 726,
+        "right": 984,
+        "bottom": 791
+      },
+      "width": 206,
+      "height": 65,
+      "sha256": "47a8b5e4c97528da2354434936e733848edd233a3e1621ec60d6d854a104dbcb"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_option_medium.png",
+      "role": "option_button",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 9,
+      "source_layer_path": "矩形 8",
+      "source_bounds": {
+        "left": 1011,
+        "top": 724,
+        "right": 1299,
+        "bottom": 792
+      },
+      "width": 288,
+      "height": 68,
+      "sha256": "6a170e6bf3cfb5908d45d504d71e86ba8056009862e6ea193156a175f761734c"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_action_secondary.png",
+      "role": "secondary_action_button",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 10,
+      "source_layer_path": "矩形 9",
+      "source_bounds": {
+        "left": 1085,
+        "top": 818,
+        "right": 1327,
+        "bottom": 884
+      },
+      "width": 242,
+      "height": 66,
+      "sha256": "055fc2f6d082dff7054374dec1991d966a052cc4879f16858fce3514d3e2e510"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Buttons/ui_btn_action_primary.png",
+      "role": "primary_action_button",
+      "review_note": "",
+      "source_document": "照片UI1.psd",
+      "source_layer_index": 11,
+      "source_layer_path": "矩形 10",
+      "source_bounds": {
+        "left": 1344,
+        "top": 808,
+        "right": 1672,
+        "bottom": 895
+      },
+      "width": 328,
+      "height": 87,
+      "sha256": "897430890a11733c8c7ee8276fbb78881dc2c06ca8d5269c96efd7f9fa091732"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Icons/ui_ico_camera_shutter.png",
+      "role": "camera_shutter",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 2,
+      "source_layer_path": "图层 1",
+      "source_bounds": {
+        "left": 1745,
+        "top": 830,
+        "right": 1893,
+        "bottom": 981
+      },
+      "width": 148,
+      "height": 151,
+      "sha256": "0710820c92498b40ee9cc6f9181fa678e07b452a6a046ac2c37f52cfd56e46d1"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Camera/ui_frame_camera_viewfinder.png",
+      "role": "camera_viewfinder",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 3,
+      "source_layer_path": "矩形 3",
+      "source_bounds": {
+        "left": 363,
+        "top": 15,
+        "right": 1565,
+        "bottom": 939
+      },
+      "width": 1202,
+      "height": 924,
+      "sha256": "ff0887c31766439714053a23fd7e9c221cfdb169d75a77ab08b1ae8e5396e23d"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Camera/ui_panel_camera_preview_outer.png",
+      "role": "camera_preview_outer",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 4,
+      "source_layer_path": "图层 4",
+      "source_bounds": {
+        "left": 439,
+        "top": 295,
+        "right": 1487,
+        "bottom": 857
+      },
+      "width": 1048,
+      "height": 562,
+      "sha256": "333fd48bac556333f75ccf97fd8fafa398cdd32a7e3e8089d7b9a33f3d9d466e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Camera/ui_panel_camera_preview_inner.png",
+      "role": "camera_preview_inner",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 5,
+      "source_layer_path": "图层 5",
+      "source_bounds": {
+        "left": 466,
+        "top": 326,
+        "right": 1467,
+        "bottom": 832
+      },
+      "width": 1001,
+      "height": 506,
+      "sha256": "1c16859d2f009230b60c4a99f1c649ffc39bf2ef9f385501ab96683f9793c5b6"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Camera/ui_panel_camera_status_left.png",
+      "role": "camera_status_panel",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 6,
+      "source_layer_path": "矩形 7",
+      "source_bounds": {
+        "left": 23,
+        "top": 962,
+        "right": 576,
+        "bottom": 1070
+      },
+      "width": 553,
+      "height": 108,
+      "sha256": "acbdb0a3afa9393daf63d67695cb900d2a2bf22f792b3deb719b3c1eb59a40b3"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Camera/ui_panel_camera_status_center.png",
+      "role": "camera_status_panel",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 7,
+      "source_layer_path": "矩形 8",
+      "source_bounds": {
+        "left": 809,
+        "top": 962,
+        "right": 1114,
+        "bottom": 1066
+      },
+      "width": 305,
+      "height": 104,
+      "sha256": "5843617ae2fcf5aa229479b738604f24daf3d8c1b67d1a62c8e592d7c2c13a82"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Camera/ui_panel_camera_objective.png",
+      "role": "camera_objective_panel",
+      "review_note": "",
+      "source_document": "相机UI.psd",
+      "source_layer_index": 8,
+      "source_layer_path": "矩形 6",
+      "source_bounds": {
+        "left": 1435,
+        "top": 10,
+        "right": 1923,
+        "bottom": 165
+      },
+      "width": 488,
+      "height": 155,
+      "sha256": "4daa53fcac46c1052ee394fa80e8095b13d647f92e073a855c695ac5884c3af3"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_group_result_cards.png",
+      "role": "result_cards_group",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 2,
+      "source_layer_path": "组 6",
+      "source_bounds": {
+        "left": 189,
+        "top": 206,
+        "right": 1736,
+        "bottom": 822
+      },
+      "width": 1547,
+      "height": 616,
+      "sha256": "5bce842eb2b1b3de8c4141cd05b4d6a37a665236f12c6bdd19b5ddf3916d6b78"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_group_result_actions.png",
+      "role": "result_actions_group",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 6,
+      "source_layer_path": "组 2",
+      "source_bounds": {
+        "left": 456,
+        "top": 835,
+        "right": 1466,
+        "bottom": 996
+      },
+      "width": 1010,
+      "height": 161,
+      "sha256": "088ad74d730eab6a4d621d42c927ccf18c69b383f08ef22b45229521e1d74699"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_group_result_header.png",
+      "role": "result_header_group",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 10,
+      "source_layer_path": "组 1",
+      "source_bounds": {
+        "left": 226,
+        "top": 245,
+        "right": 1693,
+        "bottom": 553
+      },
+      "width": 1467,
+      "height": 308,
+      "sha256": "e9bf38d4ff70f60711d3967d2b3c09b801561e8c2ce6fa27ec05e27f22e58e9e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_card_result_left.png",
+      "role": "result_card",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 14,
+      "source_layer_path": "组 3",
+      "source_bounds": {
+        "left": 226,
+        "top": 562,
+        "right": 650,
+        "bottom": 774
+      },
+      "width": 424,
+      "height": 212,
+      "sha256": "70489993c64c6d726547ea891ce2af9afa85d8bcb6786c8f42e1fab6e25f765e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_card_result_center.png",
+      "role": "result_card",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 19,
+      "source_layer_path": "组 4",
+      "source_bounds": {
+        "left": 748,
+        "top": 560,
+        "right": 1170,
+        "bottom": 775
+      },
+      "width": 422,
+      "height": 215,
+      "sha256": "e6ff0946bab64d6dca9f0848e286dc38d0754e3302367f5f3374ac59e169fbcd"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_card_result_right.png",
+      "role": "result_card",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 24,
+      "source_layer_path": "组 5",
+      "source_bounds": {
+        "left": 1269,
+        "top": 562,
+        "right": 1692,
+        "bottom": 774
+      },
+      "width": 423,
+      "height": 212,
+      "sha256": "255a7648260ae2c686f1178ef1221814f11e0d27bc911d2ca7c0097decab58e6"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_ico_rating_cat_dark.png",
+      "role": "rating_icon",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 29,
+      "source_layer_path": "图层 2",
+      "source_bounds": {
+        "left": 822,
+        "top": 664,
+        "right": 1119,
+        "bottom": 823
+      },
+      "width": 297,
+      "height": 159,
+      "sha256": "c325995d289e8ed798cc8025a2944d6116a477addd5cf8c02a2fd94fd4b7759d"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_ico_rating_cat_outline.png",
+      "role": "rating_icon",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 30,
+      "source_layer_path": "图层 3",
+      "source_bounds": {
+        "left": 1340,
+        "top": 683,
+        "right": 1666,
+        "bottom": 826
+      },
+      "width": 326,
+      "height": 143,
+      "sha256": "acd0f6ffbddb40e950f058013552b76ff186d712af1d60ca0e8814ac9081ef56"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_ico_rating_cat_color.png",
+      "role": "rating_icon",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 31,
+      "source_layer_path": "图层 1",
+      "source_bounds": {
+        "left": 281,
+        "top": 670,
+        "right": 661,
+        "bottom": 819
+      },
+      "width": 380,
+      "height": 149,
+      "sha256": "76b7cf066ea73b87efff5befe625391b1faa38dd659483b5282de8ac300db269"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_bg_result_paper.png",
+      "role": "result_background",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 32,
+      "source_layer_path": "图层 7",
+      "source_bounds": {
+        "left": 184,
+        "top": 43,
+        "right": 1729,
+        "bottom": 804
+      },
+      "width": 1545,
+      "height": 761,
+      "sha256": "0df0e3cba5e0ad4b6f34eab62ed3009b60e10be24c5d112f04f6fda8bd9e1348"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_banner_result_title.png",
+      "role": "result_title_banner",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 33,
+      "source_layer_path": "矩形 4 拷贝",
+      "source_bounds": {
+        "left": 475,
+        "top": 7,
+        "right": 1440,
+        "bottom": 271
+      },
+      "width": 965,
+      "height": 264,
+      "sha256": "a824f7bc618a03a13d5c89c25b9155921b1350a62db1867764d3ebd62dd56d2c"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/UI/Result/ui_deco_result_leaf.png",
+      "role": "result_decoration",
+      "review_note": "",
+      "source_document": "结算UI.psd",
+      "source_layer_index": 34,
+      "source_layer_path": "图层 8",
+      "source_bounds": {
+        "left": 1695,
+        "top": 714,
+        "right": 1787,
+        "bottom": 849
+      },
+      "width": 92,
+      "height": 135,
+      "sha256": "99eecc9cb0e5e7aaf9a5e0b7851500d608e1288864af9bfd845a6791fd57041d"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Backgrounds/ui_bg_gameplay_park.png",
+      "role": "gameplay_background",
+      "review_note": "",
+      "source_document": "背景2.psd",
+      "source_layer_index": 3,
+      "source_layer_path": "图层2",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080
+      },
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2d6a085f1ad2a0efefd9a4b6ad287cc246bfe39a75dacf990a737e9077e5d048"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_000.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 3,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 176,
+      "height": 238,
+      "sha256": "081e75aaa7d440b740fb85cba52e93ad37b156c5d43276296139e237d816cc48"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_001.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 6,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 185,
+      "height": 220,
+      "sha256": "c7f7fb4f757d79c5a36258a67cab7aeaa29e0e13c0d090778c8dcdd4517a46f8"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_002.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 9,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 185,
+      "height": 206,
+      "sha256": "b11edfe98d692e7a825954e64ed4e0ca6828a7ae2fc3441193a7b1d896b003b6"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_003.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 12,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 186,
+      "height": 189,
+      "sha256": "b77480bb6a28ab9a5ca2e8ae3605af2e74c963ee07967ac9c8cee982b5252634"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_004.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 15,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 140,
+      "height": 286,
+      "sha256": "c309506c0ba6e08d14afedfcd81d25716e800323433436f48109eb45cc8e0c70"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_005.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 18,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 124,
+      "height": 388,
+      "sha256": "b2625acf195c173fb3fb31c768260152d6bb9cb7faf7ee080520a5a05b4ae1b4"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_006.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 21,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 110,
+      "height": 393,
+      "sha256": "d93ba68f40dc5e57d05125f37285bc99939965f338c5e8f5bdced938810c4068"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_007.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 24,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 134,
+      "height": 388,
+      "sha256": "832444d74011727a69612f765000f3ed720c89e338e408d957935c6f8bb2c525"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_008.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 27,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 162,
+      "height": 312,
+      "sha256": "e99bed4dd920d2405c538fca9df10289a6ea7e22c7ebff3b078212fadbb1ce5a"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_009.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 30,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 149,
+      "height": 188,
+      "sha256": "7ae9e8f1f1cc49e70f15e2063e6f0cec7ca271e863026217bda610fb73d5547f"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_010.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 33,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 151,
+      "height": 193,
+      "sha256": "14fed5bd5515e2bb1763c32dfb22680ac7ab803cc3cc055bec305cde3a522830"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_011.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 36,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 185,
+      "height": 188,
+      "sha256": "a7ae4ab3cc6da31e2d46add6c9ca7b0c250b1cf785226037478c30e3eef766a5"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_012.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 39,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 173,
+      "height": 179,
+      "sha256": "54408a94a36722abae02c5468b0dbd504e9d7edba203a21f28f3db51f89f6e91"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_013.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 42,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 155,
+      "height": 179,
+      "sha256": "f0b5bf525780081ff3c98d9a144c99c830b7c6116003d946b29a3175608be5fc"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_014.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 45,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 130,
+      "height": 185,
+      "sha256": "4b28f327e5c50501fd9e184dcd55ce285899b215d0937dae3997c48b40b7634d"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_015.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 48,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 156,
+      "height": 195,
+      "sha256": "064b7396a7bf7b1d8b4b8f008d783c1f8cb2e30d91b5aca86658fd3b43dcbb23"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_016.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 51,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 168,
+      "height": 183,
+      "sha256": "756362f452b8efd472fb5b872ef8e8a998d7c358f09b77ef60f6ff1a238e11e0"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_017.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 54,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 172,
+      "height": 172,
+      "sha256": "a2eacde49b79afa2b07d7f26f5e374c5a63c2f33943ffc13234f08d6c7423827"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_018.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 57,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 183,
+      "height": 175,
+      "sha256": "d0b9c8a956d24e4b1145eb8b88940f955b7c3c37d4dbcc93cc63dad1556d4ac0"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_019.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 60,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 149,
+      "height": 173,
+      "sha256": "f2b4cfc6b5a10004b1cfdb586343b23942c2a8f47cc57796e369c8147b7db79f"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_020.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 63,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 130,
+      "height": 189,
+      "sha256": "65cdfeac98da4478fb4c6d3187cce82b675752f2c6c3f99001fe3694961b2992"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_021.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 66,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 139,
+      "height": 201,
+      "sha256": "646fcf3928ea7fd372cb3db41e25e599d139c8c2c12f0aee44845dec5cdda362"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_022.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 69,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 126,
+      "height": 182,
+      "sha256": "9bcc11d7212a0d1d885ea5e781764cfe8b8f0ce9ced62459ebde5320b724e030"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_023.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 72,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 136,
+      "height": 233,
+      "sha256": "f2a83646553bb861dc00c7850194f4c6b57193cf07c264bb91e78ca1742d4a8a"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_024.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 75,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 149,
+      "height": 276,
+      "sha256": "acca38a32045f6a459fced7f1d8ae4fab72177c82c2195c5f355531fdbb0eb3d"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_025.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 78,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 111,
+      "height": 340,
+      "sha256": "9f7cfda8c1f4a02fb51d87487ff2f12047a51a452e0a87b925e6aa0e44d15f8f"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_026.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 81,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 137,
+      "height": 319,
+      "sha256": "d6ce652ebccd81c15d1957d91baa073164d67f0ba2bfc35a224a307607bb890e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_027.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 84,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 191,
+      "height": 195,
+      "sha256": "15f44074bfcd104f3ef41dd094ae3027386276d5a62370d78cd237d82b7ac026"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_028.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 87,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 217,
+      "height": 172,
+      "sha256": "e35c30cde4be91ab8b695086cfe78817ba18fc659b1248a9511adf2eb8262496"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_029.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 90,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 222,
+      "height": 172,
+      "sha256": "2a1acfa565f5d91c2858c6b1d544e6292e4d43010c8c9fa564974bdd1804a53c"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_030.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 93,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 230,
+      "height": 184,
+      "sha256": "f32f5e5e6506abf003f71155e1a93ab961f0a011bf58628bbfbf278c35fff035"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Entrance/ui_chr_cat_enter_031.png",
+      "role": "cat_entrance_frame",
+      "review_note": "PSD stack order; preview in Unity and reverse if animation direction is wrong.",
+      "source_document": "猫出场耄耋配色.psd",
+      "source_layer_index": 96,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 214,
+      "height": 197,
+      "sha256": "92c2a224ca38d48382e8077829954397708854ed5ac7b97756a2718ac7c6fb5c"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_000.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 2,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 184,
+      "height": 193,
+      "sha256": "7578d97ea09ac6d89abf8e963447baacd08b4bb29baca70f34d8f080f1444f12"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_001.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 5,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 164,
+      "height": 194,
+      "sha256": "1a916ad7f58728432038ccba327ff842a6c9994a318b64cdf33c5fb8c41d73d0"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_002.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 8,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 222,
+      "height": 198,
+      "sha256": "ebeb9489e29bb05ef09686dd87858196d6820f45c3e146878043c57396ef32f2"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_003.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 11,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 263,
+      "height": 200,
+      "sha256": "b80c1d438d0ee5f239d4970e759b2893ff67dd33d3b356a56f7a96a44ed3481e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_004.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 14,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 259,
+      "height": 208,
+      "sha256": "80730d13b789448e9e3da6f91de19e7413c4587cb76f8fe945ea932ccc17b29e"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_005.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 17,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 271,
+      "height": 200,
+      "sha256": "70807ab11429486d5f51f99a92f7f20f97fc255cc2227bf10b06e191656929db"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_006.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 20,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 258,
+      "height": 197,
+      "sha256": "df6d4206b8bbcdc7409d1552f8e6afbd36f452499ad2e88aeb6883ef0312cb52"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_007.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 23,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 267,
+      "height": 208,
+      "sha256": "33c4301a0d5547102352eee3365f2a42dca4aeec985060f3a7f0aac3b7621290"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_008.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 26,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 294,
+      "height": 214,
+      "sha256": "b6d16f7cd551bf0494a27072670452283e2a1d1d46363f864ab3f1b2a66b8c11"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_009.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 29,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 304,
+      "height": 210,
+      "sha256": "70f930f9e3594683838158ada111b4ede3bbf38cf6d861713b583d43abd54c20"
+    },
+    {
+      "asset_path": "Assets/UI/Art/Curated/Animations/Cat/Movement/ui_chr_cat_move_010.png",
+      "role": "cat_movement_frame",
+      "review_note": "PSD stack order; sequence contains stand-up/walk poses.",
+      "source_document": "猫起身走路耄耋配色.psd",
+      "source_layer_index": 32,
+      "source_layer_path": "新建组",
+      "source_bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 2500,
+        "bottom": 2500
+      },
+      "width": 254,
+      "height": 202,
+      "sha256": "7d3b78ce8b79461bd7ef6c455652a5f8eeb798d14598b8f8456f6dd6931ed804"
+    }
+  ]
+}
