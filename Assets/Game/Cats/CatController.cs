@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Game.Cats.Animation;
 using Game.Cats.States;
 [DisallowMultipleComponent]
 [RequireComponent(typeof(CatStateMachine))]
@@ -26,6 +27,34 @@ public sealed class CatController : MonoBehaviour
     /// </summary>
     public event Action<CatController> Initialized;
     public event Action<CatStateType, CatStateType> StateChanged;
+
+    /// <summary>
+    /// 最近距离拍到正在行走的猫时，暂停移动并播放不可打断的受惊动画。
+    /// 动画结束后才正式进入逃离状态，避免逃跑循环覆盖受惊动画。
+    /// </summary>
+    public bool TryTriggerCloseRangeScare()
+    {
+        if (!IsInitialized ||
+            runtimeState.CurrentState != CatStateType.Walking)
+        {
+            return false;
+        }
+
+        CatAnimationController animationController =
+            GetComponentInChildren<CatAnimationController>();
+        CatMovementController movementController =
+            GetComponent<CatMovementController>();
+        if (animationController == null ||
+            movementController == null ||
+            animationController.CurrentActionTag != "Walk")
+        {
+            return false;
+        }
+
+        movementController.PauseMovement();
+        animationController.PlayScare(HandleScareCompleted);
+        return true;
+    }
 
     private void Awake()
     {
@@ -73,6 +102,15 @@ public sealed class CatController : MonoBehaviour
 
         // 3. 默认启动发呆状态
         stateMachine.ChangeState<CatIdleState>();
+    }
+
+    private void HandleScareCompleted()
+    {
+        if (IsInitialized &&
+            runtimeState.CurrentState == CatStateType.Walking)
+        {
+            TryChangeState(CatStateType.Fleeing);
+        }
     }
 
     

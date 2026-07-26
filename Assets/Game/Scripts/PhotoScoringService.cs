@@ -33,6 +33,8 @@ namespace Game.Photography
         private static PhotoCatRecord CreateCatRecord(PhotographedCat photographedCat)
         {
             CatDefinition definition = photographedCat.Cat.Definition;
+            bool scoresZero =
+                photographedCat.ActionTag == "Scare";
             float subjectArea = Mathf.Max(
                 0f,
                 photographedCat.ViewportRect.width * photographedCat.ViewportRect.height);
@@ -53,8 +55,11 @@ namespace Game.Photography
             int normalScore =
                 Mathf.RoundToInt(scoreBeforeRarity * definition.RarityMultiplier) +
                 actionBonus;
-            int catScore = Mathf.RoundToInt(
-                normalScore * Mathf.Clamp01(photographedCat.ScoreMultiplier));
+            int catScore = scoresZero
+                ? 0
+                : Mathf.RoundToInt(
+                    normalScore *
+                    Mathf.Clamp01(photographedCat.ScoreMultiplier));
 
             return new PhotoCatRecord
             {

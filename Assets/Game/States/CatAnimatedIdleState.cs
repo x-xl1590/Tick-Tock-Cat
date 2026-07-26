@@ -11,6 +11,7 @@ namespace Game.Cats.States
         private readonly CatController cat;
         private readonly CatAnimationController animationController;
         private float idleTimeRemaining;
+        private int consecutiveIdleActionCount;
 
         public CatAnimatedIdleState(CatController catController)
         {
@@ -20,6 +21,7 @@ namespace Game.Cats.States
 
         public void Enter()
         {
+            consecutiveIdleActionCount = 0;
             ResetIdleTimer();
 
             if (!animationController.IsBlockingLocomotion)
@@ -42,9 +44,10 @@ namespace Game.Cats.States
                 return;
             }
 
-            if (animationController.ShouldPlayGroom())
+            if (animationController.TryChooseIdleSpecialAction(
+                    out CatIdleSpecialAction selectedAction))
             {
-                animationController.PlayGroom(HandleGroomCompleted);
+                PlayIdleSpecialAction(selectedAction);
                 return;
             }
 
@@ -56,13 +59,45 @@ namespace Game.Cats.States
             animationController.CancelInterruptibleAnimation();
         }
 
-        private void HandleGroomCompleted()
+        private void PlayIdleSpecialAction(
+            CatIdleSpecialAction selectedAction)
+        {
+            consecutiveIdleActionCount++;
+
+            switch (selectedAction)
+            {
+                case CatIdleSpecialAction.Clear:
+                    animationController.PlayClear(
+                        HandleIdleSpecialActionCompleted);
+                    break;
+                case CatIdleSpecialAction.Relax:
+                    animationController.PlayRelax(
+                        HandleIdleSpecialActionCompleted);
+                    break;
+                default:
+                    animationController.PlayGroom(
+                        HandleIdleSpecialActionCompleted);
+                    break;
+            }
+        }
+
+        private void HandleIdleSpecialActionCompleted()
         {
             if (cat.RuntimeState.CurrentState != CatStateType.Idle)
             {
                 return;
             }
 
+            if (consecutiveIdleActionCount <
+                    animationController.MaxConsecutiveIdleActions &&
+                animationController.TryChooseIdleSpecialAction(
+                    out CatIdleSpecialAction nextAction))
+            {
+                PlayIdleSpecialAction(nextAction);
+                return;
+            }
+
+            consecutiveIdleActionCount = 0;
             ResetIdleTimer();
             animationController.PlayIdle();
         }

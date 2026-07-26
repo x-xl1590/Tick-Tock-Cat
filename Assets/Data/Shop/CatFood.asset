@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 503b8b29b16a4be1b566bc9388d867fd, type: 3}
+  m_Name: CatFood
+  m_EditorClassIdentifier: 
+  itemId: 0
+  displayName: "\u732B\u7CAE"
+  description: "\u7ACB\u5373\u964D\u4F4E\u6240\u6709\u5728\u573A\u5C0F\u732B\u7684\u8B66\u60D5\uFF0C\u5E76\u6682\u65F6\u51CF\u6162\u8B66\u60D5\u589E\u957F\u3002"
+  price: 100
+  icon: {fileID: -4354438142415169931, guid: e89ad5646b482ba42925d9017feed74a, type: 3}
+  hoverDialogue: "\u65B0\u9C9C\u732B\u7CAE\uFF01\u7D27\u5F20\u7684\u5C0F\u732B\u95FB\u5230\u5B83\uFF0C\u4E5F\u4F1A\u7A0D\u5FAE\u653E\u677E\u4E00\u70B9\u3002"
+  hoverMerchantSprite: {fileID: 5477538105544981614, guid: dcdd47bbffccfdd4f868300f182dbe84, type: 3}
+  purchaseSuccessDialogue: "\u732B\u7CAE\u88C5\u597D\u5566\uFF0C\u53EF\u522B\u81EA\u5DF1\u5077\u5403\u3002"
+  purchaseSuccessMerchantSprite: {fileID: 2950753500828370737, guid: dcdd47bbffccfdd4f868300f182dbe84, type: 3}
+  unlockedSceneName: gameScenes

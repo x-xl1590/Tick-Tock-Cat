@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 503b8b29b16a4be1b566bc9388d867fd, type: 3}
+  m_Name: Map
+  m_EditorClassIdentifier: 
+  itemId: 2
+  displayName: "\u795E\u79D8\u5730\u56FE"
+  description: "\u6C38\u4E45\u89E3\u9501\u65B0\u573A\u666F gameScenes\uFF1B\u573A\u666F\u5236\u4F5C\u5B8C\u6210\u5E76\u52A0\u5165
+    Build Settings \u540E\u5373\u53EF\u8FDB\u5165\u3002"
+  price: 1000
+  icon: {fileID: 21300000, guid: 8de4d8d572ca64f4da7bf1de54571abc, type: 3}
+  hoverDialogue: "\u8FD9\u5F20\u5730\u56FE\u901A\u5F80\u53E6\u4E00\u4E2A\u5C0F\u732B\u805A\u96C6\u5730,\u8FD9\u53EF\u662F\u6211\u7684\u72EC\u5BB6\u60C5\u62A5\u3002"
+  hoverMerchantSprite: {fileID: 5477538105544981614, guid: dcdd47bbffccfdd4f868300f182dbe84, type: 3}
+  purchaseSuccessDialogue: "\u5730\u56FE\u5F52\u4F60\u4E86\uFF01\u8FD9\u4E70\u5356\u7EDD\u5BF9\u4E0D\u4E8F\u3002"
+  purchaseSuccessMerchantSprite: {fileID: 2950753500828370737, guid: dcdd47bbffccfdd4f868300f182dbe84, type: 3}
+  unlockedSceneName: gameScenes

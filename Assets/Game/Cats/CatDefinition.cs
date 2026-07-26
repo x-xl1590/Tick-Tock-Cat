@@ -21,9 +21,13 @@ public sealed class CatDefinition : ScriptableObject
     [Header("警惕")]
     [SerializeField, Min(1f)] private float alertMaximum = 100f;
     [SerializeField, Min(0f)] private float alertRecoveryRate = 2f;
-    [SerializeField, Min(0f)] private float escapeCountdownDuration = 10f;
+    [SerializeField, HideInInspector]
+    private float escapeCountdownDuration = 10f;
 
     [Header("刺激敏感度")]
+    [SerializeField, Min(0.01f), Tooltip(
+        "相机刺激影响这只猫的最大二维世界距离；越靠近猫，刺激越强。")]
+    private float cameraStimulusRadius = 8f;
     [SerializeField, Min(0f)] private float cameraProximitySensitivity = 1f;
     [SerializeField, Min(0f)] private float cameraMovementSensitivity = 1f;
     [SerializeField, Min(0f)] private float shutterSensitivity = 1f;
@@ -42,7 +46,10 @@ public sealed class CatDefinition : ScriptableObject
     public float MaxIdleDuration => maxIdleDuration;
     public float AlertMaximum => alertMaximum;
     public float AlertRecoveryRate => alertRecoveryRate;
-    public float EscapeCountdownDuration => escapeCountdownDuration;
+    public float CameraStimulusRadius =>
+        cameraStimulusRadius > 0.01f
+            ? cameraStimulusRadius
+            : 8f;
     public float CameraProximitySensitivity => cameraProximitySensitivity;
     public float CameraMovementSensitivity => cameraMovementSensitivity;
     public float ShutterSensitivity => shutterSensitivity;
@@ -67,6 +74,10 @@ public sealed class CatDefinition : ScriptableObject
         alertRecoveryRate = Mathf.Max(0f, alertRecoveryRate);
         escapeCountdownDuration = Mathf.Max(0f, escapeCountdownDuration);
 
+        cameraStimulusRadius =
+            cameraStimulusRadius > 0.01f
+                ? cameraStimulusRadius
+                : 8f;
         cameraProximitySensitivity = Mathf.Max(0f, cameraProximitySensitivity);
         cameraMovementSensitivity = Mathf.Max(0f, cameraMovementSensitivity);
         shutterSensitivity = Mathf.Max(0f, shutterSensitivity);

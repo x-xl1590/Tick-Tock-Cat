@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c7fb0bfdb754af5b56c81b3e7b9a408, type: 3}
+  m_Name: SiameseCat
+  m_EditorClassIdentifier: 
+  catId: Siamese_cat
+  displayName: "\u661F\u7F57\u732B"
+  prefab: {fileID: 6880344453866186034, guid: e43e3168c1fe99348898cad22b6c38c2, type: 3}
+  portrait: {fileID: 0}
+  moveSpeed: 1.54
+  minIdleDuration: 3.34
+  maxIdleDuration: 4.95
+  alertMaximum: 50
+  alertRecoveryRate: 1
+  escapeCountdownDuration: 10
+  cameraProximitySensitivity: 10
+  cameraMovementSensitivity: 10
+  shutterSensitivity: 10
+  flashSensitivity: 10
+  basePhotoScore: 500
+  rarityMultiplier: 1

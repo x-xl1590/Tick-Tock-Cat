@@ -1,6 +1,8 @@
 using Game.Photography;
+using Game.Shop;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 [DisallowMultipleComponent]
@@ -16,6 +18,11 @@ public sealed class PhotoCaptureService : MonoBehaviour
     [SerializeField] private string fileNamePrefix = "Photo";
     [SerializeField] private bool logSavedPath = true;
 
+    [Header("近距离受惊")]
+    [SerializeField, Range(0f, 1f), Tooltip(
+        "镜头接近程度达到该值时，拍摄正在行走的猫会触发受惊并逃离。")]
+    private float scareProximityThreshold = 0.95f;
+
     private Camera photoCamera;
     private PhotoCameraController cameraController;
     private bool isCapturing;
@@ -29,6 +36,11 @@ public sealed class PhotoCaptureService : MonoBehaviour
     /// 拍照完成后提供 PNG 路径和本次拍摄上下文。
     /// </summary>
     public event Action<string, PhotoContext> PhotoCompleted;
+
+    /// <summary>
+    /// 一次有效拍摄开始时触发。正在保存上一张照片时重复按键不会触发。
+    /// </summary>
+    public event Action PhotoStarted;
 
     public event Action<Exception> PhotoSaveFailed;
 
@@ -56,10 +68,44 @@ public sealed class PhotoCaptureService : MonoBehaviour
         }
 
         DateTime capturedAt = DateTime.Now;
-        StartCoroutine(CaptureAtEndOfFrame(capturedAt));
+        HashSet<CatController> scaredCats =
+            TriggerCloseRangeScares();
+        PhotoStarted?.Invoke();
+        StartCoroutine(CaptureAtEndOfFrame(
+            capturedAt,
+            scaredCats));
     }
 
-    private IEnumerator CaptureAtEndOfFrame(DateTime capturedAt)
+    private HashSet<CatController> TriggerCloseRangeScares()
+    {
+        HashSet<CatController> scaredCats =
+            new HashSet<CatController>();
+        if (cameraController.CameraProximity01 <
+            scareProximityThreshold)
+        {
+            return scaredCats;
+        }
+
+        PhotoContext previewContext =
+            PhotoDetector.AnalyzeScene(photoCamera);
+        foreach (PhotographedCat photographedCat in
+                 previewContext.CatsInFrame)
+        {
+            if (photographedCat.CurrentState ==
+                    CatStateType.Walking &&
+                photographedCat.ActionTag == "Walk" &&
+                photographedCat.Cat.TryTriggerCloseRangeScare())
+            {
+                scaredCats.Add(photographedCat.Cat);
+            }
+        }
+
+        return scaredCats;
+    }
+
+    private IEnumerator CaptureAtEndOfFrame(
+        DateTime capturedAt,
+        HashSet<CatController> scaredCats)
     {
         isCapturing = true;
 
@@ -93,6 +139,9 @@ public sealed class PhotoCaptureService : MonoBehaviour
             photoTexture.Apply(false, false);
             // 在写入照片前记录快门时刻的猫咪状态。
             PhotoContext photoContext = PhotoDetector.AnalyzeScene(photoCamera);
+            ApplyScareCaptureOverrides(
+                photoContext,
+                scaredCats);
             photoContext.CaptureTime = capturedAt;
 
             // PNG 与同名 JSON 放在同一目录，方便相册一起读取。
@@ -104,6 +153,9 @@ public sealed class PhotoCaptureService : MonoBehaviour
                 PhotoScoringService.CreateRecord(filePath, photoContext);
             photoContext.Record = record;
             PhotoRecordStorage.Save(filePath, record);
+            // 只在新照片成功保存时入账，不追溯相册中的旧照片。
+            PlayerProgressService.Instance.AddPhotoScore(
+                record.totalScore);
 
             LastSavedPhotoPath = filePath;
             if (logSavedPath) Debug.Log($"Photo saved to: {filePath}", this);
@@ -132,6 +184,30 @@ public sealed class PhotoCaptureService : MonoBehaviour
             }
 
             isCapturing = false;
+        }
+    }
+
+    private static void ApplyScareCaptureOverrides(
+        PhotoContext photoContext,
+        HashSet<CatController> scaredCats)
+    {
+        if (scaredCats == null || scaredCats.Count == 0)
+        {
+            return;
+        }
+
+        foreach (PhotographedCat photographedCat in
+                 photoContext.CatsInFrame)
+        {
+            if (!scaredCats.Contains(photographedCat.Cat))
+            {
+                continue;
+            }
+
+            // 本次快门是受惊的直接原因，因此固定记录为逃跑且不得分。
+            photographedCat.CurrentState = CatStateType.Fleeing;
+            photographedCat.ActionTag = "Scare";
+            photographedCat.ScoreMultiplier = 0f;
         }
     }
 

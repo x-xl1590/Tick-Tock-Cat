@@ -126,7 +126,7 @@ MonoBehaviour:
   profile: {fileID: 11400000, guid: 9ed9debb68f541945a32fe5816cac826, type: 2}
   playEntranceOnStart: 1
   entranceHiddenSortingOrder: 3
-  entranceHeight: 7.4
+  entranceHeight: 6.3
   entranceRiseDuration: 0.2
   entranceFallDuration: 0.2
 --- !u!114 &780002200
@@ -351,7 +351,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &3613567923667159912
 MonoBehaviour:

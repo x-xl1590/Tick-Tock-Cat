@@ -5,7 +5,6 @@ namespace Game.Cats.States
     public class CatEscapeCountdownState : ICatState
     {
         private readonly CatController cat;
-        private float prepTimer;
 
         public CatEscapeCountdownState(CatController catController)
         {
@@ -14,30 +13,18 @@ namespace Game.Cats.States
 
         public void Enter()
         {
-            // Í£ÏÂ½Å²½£¨Èç¹ûËüÕıÔÚ×ßµÄ»°£©
+            // å…¼å®¹æ—§åœºæ™¯æˆ–æ—§è°ƒç”¨ï¼šå€’è®¡æ—¶å°±æ˜¯è­¦æƒ•å€¼çš„æ˜¾ç¤ºï¼Œä¸å†å¯åŠ¨ç¬¬äºŒæ®µè®¡æ—¶ã€‚
             cat.GetComponent<CatMovementController>().StopMovement();
-
-            // ¼ÙÉèÎÒÃÇ¸øËü 1 ÃëÖÓµÄÊÜ¾ª/×¼±¸ÌÓÅÜ¶¯»­Ê±¼ä
-            prepTimer = 1f;
-
-            Debug.Log($"[{cat.gameObject.name}] ¾¯ÌèÖµ±¬±í£¡×¼±¸ÌÓÅÜ...");
-
-            // TODO: µ÷ÓÃ¶¯»­ÏµÍ³²¥·ÅÊÜ¾ª£¨Surprised/Alerted£©¶¯»­
         }
 
         public void LogicUpdate(float deltaTime)
         {
-            prepTimer -= deltaTime;
-            if (prepTimer <= 0f)
-            {
-                // ×¼±¸¶¯×÷½áÊø£¬ÕıÊ½½øÈëÌÓÀë×´Ì¬
-                cat.TryChangeState(CatStateType.Fleeing);
-            }
+            // ä¸‹ä¸€å¸§è¿›å…¥é€ƒè·‘ï¼Œé¿å…åœ¨çŠ¶æ€ Enter ä¸­åµŒå¥—åˆ‡æ¢çŠ¶æ€æœºã€‚
+            cat.TryChangeState(CatStateType.Fleeing);
         }
 
         public void Exit()
         {
-            // ÇåÀíÂß¼­
         }
     }
 }

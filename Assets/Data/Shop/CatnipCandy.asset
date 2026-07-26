@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 503b8b29b16a4be1b566bc9388d867fd, type: 3}
+  m_Name: CatnipCandy
+  m_EditorClassIdentifier: 
+  itemId: 1
+  displayName: "\u732B\u8584\u8377\u7CD6"
+  description: "\u8BA9\u6240\u6709\u5728\u573A\u5C0F\u732B\u66F4\u5BB9\u6613\u89E6\u53D1\u8214\u6BDB\u3001\u4F38\u61D2\u8170\u7B49\u7279\u6B8A\u52A8\u4F5C\u3002"
+  price: 150
+  icon: {fileID: -5214687440198675893, guid: e89ad5646b482ba42925d9017feed74a, type: 3}
+  hoverDialogue: "\u732B\u8584\u8377\u7CD6\uFF0C\u4EBA\u7C7B\u7981\u6B62\u8BD5\u5403\u3002\u5C0F\u732B\u5012\u662F\u4F1A\u53D8\u5F97\u7279\u522B\u6709\u8868\u6F14\u6B32\u3002"
+  hoverMerchantSprite: {fileID: -2957931015905821178, guid: dcdd47bbffccfdd4f868300f182dbe84, type: 3}
+  purchaseSuccessDialogue: "\u63A5\u4E0B\u6765\u5C31\u7B49\u7740\u770B\u5C0F\u732B\u4EEC\u8868\u6F14\u5427\uFF01"
+  purchaseSuccessMerchantSprite: {fileID: 2950753500828370737, guid: dcdd47bbffccfdd4f868300f182dbe84, type: 3}
+  unlockedSceneName: gameScenes

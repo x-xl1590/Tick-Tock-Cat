@@ -8,18 +8,28 @@ namespace Game.Photography
     [RequireComponent(typeof(PhotoCaptureService))]
     public sealed class PhotoStimulusEmitter : MonoBehaviour
     {
-        [Header("¿ìÃÅ´Ì¼¤")]
-        [SerializeField, Tooltip("µ¥´Î°´¿ìÃÅÔö¼ÓµÄ¾¯ÌèÖµ»ùÊı£¨¿Û³ı´óÁ¿Ê±¼ä£©")]
+        [Header("å¿«é—¨åˆºæ¿€")]
+        [SerializeField, Tooltip("ä¸€æ¬¡æœ‰æ•ˆæ‹æ‘„å¢åŠ çš„åŸºç¡€è­¦æƒ•å€¼ï¼Œä¹‹åè¿˜ä¼šä¹˜ä»¥çŒ«å’ªæ•æ„Ÿåº¦å’Œè·ç¦»è¡°å‡")]
         private float shutterBaseIntensity = 15f;
+        [SerializeField, Min(0f), Tooltip("ä¸¤æ¬¡æœ‰æ•ˆæ‹æ‘„é—´éš”å°äºè¯¥å€¼æ—¶ï¼Œè§†ä¸ºè¿ç»­æ‹ç…§")]
+        private float repeatedShutterWindow = 1.5f;
+        [SerializeField, Min(0f), Tooltip("è¿ç»­æ‹ç…§åœ¨æ™®é€šå¿«é—¨ä¹‹å¤–é¢å¤–å¢åŠ çš„åŸºç¡€è­¦æƒ•å€¼")]
+        private float repeatedShutterBaseIntensity = 10f;
 
-        [Header("³ÖĞø´Ì¼¤ (Ã¿Ãë)")]
-        [SerializeField, Tooltip("¾µÍ·¾çÁÒ»Î¶¯Ê±µÄ¾¯ÌèÔö¼Ó»ùÊı/Ãë£¨¼ÓËÙµ¹¼ÆÊ±Á÷ÊÅ£©")]
+        [Header("æŒç»­åˆºæ¿€ï¼ˆæ¯ç§’ï¼‰")]
+        [SerializeField, Tooltip("é•œå¤´å¿«é€Ÿç§»åŠ¨æ—¶çš„åŸºç¡€è­¦æƒ•å¢é•¿å€ç‡")]
         private float fastMovementIntensity = 8f;
-        [SerializeField, Tooltip("¾µÍ··Å´ó¿¿µÃºÜ½üÊ±µÄ¾¯ÌèÔö¼Ó»ùÊı/Ãë£¨¼ÓËÙµ¹¼ÆÊ±Á÷ÊÅ£©")]
+        [SerializeField, Tooltip("é•œå¤´æ‹‰è¿‘æ—¶çš„åŸºç¡€è­¦æƒ•å¢é•¿å€¼")]
         private float proximityIntensity = 5f;
+
+        [Header("é—ªå…‰ç¯é¢„ç•™")]
+        [SerializeField, Min(0f), Tooltip("åç»­é—ªå…‰ç¯åŠŸèƒ½è°ƒç”¨ EmitFlash æ—¶ä½¿ç”¨çš„åŸºç¡€è­¦æƒ•å€¼")]
+        private float flashBaseIntensity = 25f;
 
         private PhotoCameraController cameraController;
         private PhotoCaptureService captureService;
+        private float lastAcceptedShutterTime =
+            float.NegativeInfinity;
 
         private void Awake()
         {
@@ -29,13 +39,12 @@ namespace Game.Photography
 
         private void OnEnable()
         {
-            // ¼àÌıµ×²ãÅÄÕÕÏµÍ³µÄ¿ìÃÅÇëÇó
-            cameraController.PhotoRequested += HandlePhotoRequested;
+            captureService.PhotoStarted += HandlePhotoStarted;
         }
 
         private void OnDisable()
         {
-            cameraController.PhotoRequested -= HandlePhotoRequested;
+            captureService.PhotoStarted -= HandlePhotoStarted;
         }
 
         private void Update()
@@ -48,11 +57,13 @@ namespace Game.Photography
             float deltaTime = Time.deltaTime;
             Vector3 cameraPosition = transform.position;
 
-            // 1. ¾µÍ·¿¿½ü´Ì¼¤ (CameraProximity)
-            // CameraProximity01 ÒÑ¾­ÊÇ 0(×îÔ¶) µ½ 1(×î½ü) µÄ±ê×¼»¯Öµ
+            // æ¥è¿‘ç¨‹åº¦æ˜¯ 0ï¼ˆæœ€è¿œï¼‰åˆ° 1ï¼ˆæœ€è¿‘ï¼‰çš„æ ‡å‡†åŒ–å€¼ã€‚
             if (cameraController.CameraProximity01 > 0.1f)
             {
-                float proximityStimulus = cameraController.CameraProximity01 * proximityIntensity * deltaTime;
+                float proximityStimulus =
+                    cameraController.CameraProximity01 *
+                    proximityIntensity *
+                    deltaTime;
                 GlobalStimulusBroadcaster.Emit(new StimulusEvent(
                     StimulusType.CameraProximity,
                     proximityStimulus,
@@ -60,11 +71,13 @@ namespace Game.Photography
                 ));
             }
 
-            // 2. ¾µÍ·»Î¶¯´Ì¼¤ (CameraFastMovement)
             float moveSpeed = cameraController.ActualMovementSpeed;
-            if (moveSpeed > 0.5f) // ³¬¹ı°²È«ËÀÇø¼´ÊÓÎª»Î¶¯¾µÍ·
+            if (moveSpeed > 0.5f)
             {
-                float movementStimulus = moveSpeed * fastMovementIntensity * deltaTime;
+                float movementStimulus =
+                    moveSpeed *
+                    fastMovementIntensity *
+                    deltaTime;
                 GlobalStimulusBroadcaster.Emit(new StimulusEvent(
                     StimulusType.CameraFastMovement,
                     movementStimulus,
@@ -73,14 +86,63 @@ namespace Game.Photography
             }
         }
 
-        private void HandlePhotoRequested()
+        /// <summary>
+        /// ä¾›åç»­é—ªå…‰ç¯æŒ‰é’®æˆ–é“å…·è°ƒç”¨ã€‚
+        /// </summary>
+        public void EmitFlash()
         {
-            // ·¢ËÍÒ»´ÎĞÔ±¬·¢µÄ¿ìÃÅÇ¿´Ì¼¤
+            GlobalStimulusBroadcaster.Emit(new StimulusEvent(
+                StimulusType.Flash,
+                flashBaseIntensity,
+                transform.position
+            ));
+        }
+
+        private void HandlePhotoStarted()
+        {
+            float currentTime = Time.time;
+            bool isRepeated =
+                currentTime - lastAcceptedShutterTime <=
+                repeatedShutterWindow;
+
             GlobalStimulusBroadcaster.Emit(new StimulusEvent(
                 StimulusType.Shutter,
                 shutterBaseIntensity,
                 transform.position
             ));
+
+            if (isRepeated)
+            {
+                GlobalStimulusBroadcaster.Emit(new StimulusEvent(
+                    StimulusType.RepeatedShutter,
+                    repeatedShutterBaseIntensity,
+                    transform.position
+                ));
+            }
+
+            lastAcceptedShutterTime = currentTime;
+        }
+
+        private void OnValidate()
+        {
+            shutterBaseIntensity = Mathf.Max(
+                0f,
+                shutterBaseIntensity);
+            repeatedShutterWindow = Mathf.Max(
+                0f,
+                repeatedShutterWindow);
+            repeatedShutterBaseIntensity = Mathf.Max(
+                0f,
+                repeatedShutterBaseIntensity);
+            fastMovementIntensity = Mathf.Max(
+                0f,
+                fastMovementIntensity);
+            proximityIntensity = Mathf.Max(
+                0f,
+                proximityIntensity);
+            flashBaseIntensity = Mathf.Max(
+                0f,
+                flashBaseIntensity);
         }
     }
 }

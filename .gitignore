@@ -12,6 +12,10 @@
 # Unity Asset Store tools
 /Assets/AssetStoreTools*
 
+# 本地字体制作中间文件（超过 GitHub 100 MB 单文件限制，游戏资源未引用）
+/Assets/TextMesh Pro/Resources/assets/tmpchinesefont
+/Assets/TextMesh Pro/Resources/assets/tmpchinesefont.meta
+
 # IDE and editor files
 /.vs/
 /.vscode/

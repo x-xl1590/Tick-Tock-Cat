@@ -18,9 +18,15 @@ MonoBehaviour:
   walkState: walk
   walkToIdleState: set_down
   groomState: groom
+  clearState: clear
+  relaxState: relax
   stretchState: stretch
+  scareState: scare
   jumpTraversalState: jump
-  groomChancePerIdle: 0.745
+  groomChancePerIdle: 0.156
+  clearChancePerIdle: 0.373
+  relaxChancePerIdle: 0.222
+  maxConsecutiveIdleActions: 2
   stretchChancePerTrip: 0.708
   minStretchDelay: 0.5
   maxStretchDelay: 1.5

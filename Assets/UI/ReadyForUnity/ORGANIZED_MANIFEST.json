@@ -1,0 +1,15 @@
+{
+  "package": "Art.v4",
+  "source_psd_count": 5,
+  "exported_layer_png_count": 230,
+  "ready_asset_count": 99,
+  "animations": {
+    "Characters/Cat/Cow/IdleToMove": 11,
+    "Characters/Cat/White/JumpFence": 32
+  },
+  "notes": [
+    "Animation frames are sorted by PSD sheet position, then normalized to a shared transparent canvas.",
+    "Animation alignment is bottom_center to avoid visual jumping in Unity.",
+    "All original PSD layer exports are preserved under WorkFiles~/AllLayers."
+  ]
+}

@@ -54,24 +54,34 @@ namespace Game.Photography
                         subject.Cat.GetComponentInChildren<CatAnimationController>();
                     RareCatPhotoWindow rareCatPhotoWindow =
                         subject.Cat.GetComponentInChildren<RareCatPhotoWindow>();
+                    string animationActionTag =
+                        animationController != null
+                            ? animationController.CurrentActionTag
+                            : subject.Cat.RuntimeState.CurrentState.ToString();
+                    bool isScared = animationActionTag == "Scare";
+                    string actionTag = isScared
+                        ? "Scare"
+                        : rareCatPhotoWindow != null
+                            ? rareCatPhotoWindow.CaptureActionTag
+                            : animationActionTag;
 
                     PhotographedCat photoCat = new PhotographedCat
                     {
                         Cat = subject.Cat,
-                        CurrentState = subject.Cat.RuntimeState.CurrentState,
-                        ActionTag = rareCatPhotoWindow != null
-                            ? rareCatPhotoWindow.CaptureActionTag
-                            : animationController != null
-                                ? animationController.CurrentActionTag
-                                : subject.Cat.RuntimeState.CurrentState.ToString(),
+                        CurrentState = isScared
+                            ? CatStateType.Fleeing
+                            : subject.Cat.RuntimeState.CurrentState,
+                        ActionTag = actionTag,
                         ViewportRect = catViewportRect,
                         VisibilityPercentage = visibility,
                         IsFullyInFrame = visibility >= 0.99f,
                         IsBlurred = rareCatPhotoWindow != null &&
                                     rareCatPhotoWindow.IsBlurred,
-                        ScoreMultiplier = rareCatPhotoWindow != null
-                            ? rareCatPhotoWindow.CaptureScoreMultiplier
-                            : 1f
+                        ScoreMultiplier = isScared
+                            ? 0f
+                            : rareCatPhotoWindow != null
+                                ? rareCatPhotoWindow.CaptureScoreMultiplier
+                                : 1f
                     };
 
                     context.CatsInFrame.Add(photoCat);

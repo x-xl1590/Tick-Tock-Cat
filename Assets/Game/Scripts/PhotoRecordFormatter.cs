@@ -100,7 +100,10 @@ namespace Game.Photography
                 case "Idle": return "待机";
                 case "Walk": return "行走";
                 case "Groom": return "舔毛";
+                case "Clear": return "清理";
+                case "Relax": return "放松";
                 case "Stretch": return "伸懒腰";
+                case "Scare": return "受惊逃跑";
                 case "Jump": return "跳跃";
                 case "Entrance": return "跳跃出场";
                 case "StandUp": return "起身";

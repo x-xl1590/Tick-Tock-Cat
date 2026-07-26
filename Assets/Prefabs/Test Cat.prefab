@@ -125,7 +125,7 @@ MonoBehaviour:
   profile: {fileID: 11400000, guid: 9ed9debb68f541945a32fe5816cac826, type: 2}
   playEntranceOnStart: 1
   entranceHiddenSortingOrder: 3
-  entranceHeight: 7.4
+  entranceHeight: 6.3
   entranceRiseDuration: 0.2
   entranceFallDuration: 0.2
 --- !u!114 &780002200
@@ -176,7 +176,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.315, y: 3.486}
+  m_AnchoredPosition: {x: -4.1, y: 13.7}
   m_SizeDelta: {x: 116.206, y: 44.093}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6327114920499803243
@@ -336,7 +336,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &3613567923667159912
 MonoBehaviour:

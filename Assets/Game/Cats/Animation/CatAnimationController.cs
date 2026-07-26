@@ -6,6 +6,13 @@ using UnityEngine;
 
 namespace Game.Cats.Animation
 {
+    public enum CatIdleSpecialAction
+    {
+        Groom,
+        Clear,
+        Relax
+    }
+
     [DisallowMultipleComponent]
     public sealed class CatAnimationController : MonoBehaviour
     {
@@ -38,6 +45,8 @@ namespace Game.Cats.Animation
         private Coroutine entranceMovementCoroutine;
         private bool entranceAnimationCompleted;
         private bool entranceLandingStarted;
+        private float catnipBoostUntil;
+        private float catnipChanceMultiplier = 1f;
 
         public bool IsBlockingLocomotion => isWaitingForAnimationEvent;
         public bool IsUninterruptible => isWaitingForAnimationEvent && isUninterruptible;
@@ -97,22 +106,103 @@ namespace Game.Cats.Animation
             ClearPendingCompletion();
         }
 
-        public bool ShouldPlayGroom()
+        public bool TryChooseIdleSpecialAction(
+            out CatIdleSpecialAction selectedAction)
         {
-            return profile != null &&
-                   UnityEngine.Random.value < profile.GroomChancePerIdle;
+            selectedAction = default;
+            if (profile == null)
+            {
+                return false;
+            }
+
+            float multiplier = GetActiveCatnipMultiplier();
+            List<CatIdleSpecialAction> candidates =
+                new List<CatIdleSpecialAction>(3);
+
+            TryAddIdleAction(
+                candidates,
+                CatIdleSpecialAction.Groom,
+                profile.GroomChancePerIdle,
+                multiplier);
+            TryAddIdleAction(
+                candidates,
+                CatIdleSpecialAction.Clear,
+                profile.ClearChancePerIdle,
+                multiplier);
+            TryAddIdleAction(
+                candidates,
+                CatIdleSpecialAction.Relax,
+                profile.RelaxChancePerIdle,
+                multiplier);
+
+            if (candidates.Count == 0)
+            {
+                return false;
+            }
+
+            selectedAction =
+                candidates[UnityEngine.Random.Range(0, candidates.Count)];
+            return true;
         }
 
         public bool ShouldPlayStretch()
         {
             return profile != null &&
-                   UnityEngine.Random.value < profile.StretchChancePerTrip;
+                   UnityEngine.Random.value <
+                   Mathf.Clamp01(
+                       profile.StretchChancePerTrip *
+                       GetActiveCatnipMultiplier());
+        }
+
+        /// <summary>
+        /// 使用猫薄荷糖后，临时提高随机特殊动作的触发概率。
+        /// 重复使用会延长持续时间，并保留更高的倍率。
+        /// </summary>
+        public bool ApplyCatnipBoost(
+            float duration,
+            float chanceMultiplier)
+        {
+            CatController cat = GetComponentInParent<CatController>();
+            if (cat == null ||
+                !cat.IsInitialized ||
+                profile == null)
+            {
+                return false;
+            }
+
+            CatStateType currentState = cat.RuntimeState.CurrentState;
+            if (currentState == CatStateType.EscapeCountdown ||
+                currentState == CatStateType.Fleeing ||
+                currentState == CatStateType.Removed)
+            {
+                return false;
+            }
+
+            float safeDuration = Mathf.Max(0f, duration);
+            float safeMultiplier = Mathf.Max(1f, chanceMultiplier);
+            if (Time.time >= catnipBoostUntil)
+            {
+                catnipBoostUntil = Time.time + safeDuration;
+                catnipChanceMultiplier = safeMultiplier;
+            }
+            else
+            {
+                catnipBoostUntil += safeDuration;
+                catnipChanceMultiplier = Mathf.Max(
+                    catnipChanceMultiplier,
+                    safeMultiplier);
+            }
+
+            return true;
         }
 
         public float GetRandomStretchDelay()
         {
             return profile == null ? 0f : profile.GetRandomStretchDelay();
         }
+
+        public int MaxConsecutiveIdleActions =>
+            profile == null ? 1 : profile.MaxConsecutiveIdleActions;
 
         public void PlayEntrance(Action onCompleted)
         {
@@ -154,10 +244,43 @@ namespace Game.Cats.Animation
                 "Groom", true, onCompleted);
         }
 
+        public void PlayClear(Action onCompleted)
+        {
+            PlayOneShot(
+                GetStateName(
+                    profile == null ? null : profile.ClearState,
+                    "clear"),
+                "Clear",
+                true,
+                onCompleted);
+        }
+
+        public void PlayRelax(Action onCompleted)
+        {
+            PlayOneShot(
+                GetStateName(
+                    profile == null ? null : profile.RelaxState,
+                    "relax"),
+                "Relax",
+                true,
+                onCompleted);
+        }
+
         public void PlayStretch(Action onCompleted)
         {
             PlayOneShot(GetStateName(profile == null ? null : profile.StretchState, "stretch"),
                 "Stretch", true, onCompleted);
+        }
+
+        public void PlayScare(Action onCompleted)
+        {
+            PlayOneShot(
+                GetStateName(
+                    profile == null ? null : profile.ScareState,
+                    "scare"),
+                "Scare",
+                true,
+                onCompleted);
         }
 
         public void PlayJumpTraversal(Action onCompleted)
@@ -481,6 +604,26 @@ namespace Game.Cats.Animation
             return string.IsNullOrWhiteSpace(configuredName)
                 ? fallbackName
                 : configuredName.Trim();
+        }
+
+        private float GetActiveCatnipMultiplier()
+        {
+            return Time.time < catnipBoostUntil
+                ? catnipChanceMultiplier
+                : 1f;
+        }
+
+        private static void TryAddIdleAction(
+            List<CatIdleSpecialAction> candidates,
+            CatIdleSpecialAction action,
+            float chance,
+            float multiplier)
+        {
+            if (UnityEngine.Random.value <
+                Mathf.Clamp01(chance * multiplier))
+            {
+                candidates.Add(action);
+            }
         }
 
         private void OnValidate()

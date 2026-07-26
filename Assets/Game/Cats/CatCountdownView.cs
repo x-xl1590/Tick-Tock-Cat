@@ -20,7 +20,7 @@ namespace Game.UI
         private TMP_Text countdownText;
 
         [SerializeField, Tooltip("倒计时结束时显示的文字")]
-        private string fleeText = "逃跑中!";
+        private string fleeText = "!";
 
         private RectTransform textRect;
         private Canvas targetCanvas;
@@ -167,8 +167,17 @@ namespace Game.UI
                 return;
 
             float alertRemaining = maxAlert - currentAlert;
-            float increaseRate = catController.Definition.AlertRecoveryRate;
-            float timeRemainingSeconds = increaseRate > 0f ? alertRemaining / increaseRate : 0f;
+            float increaseRate =
+                alertController.CurrentNaturalGrowthRate;
+            if (increaseRate <= 0f)
+            {
+                countdownText.text = "∞";
+                countdownText.color = Color.white;
+                return;
+            }
+
+            float timeRemainingSeconds =
+                alertRemaining / increaseRate;
 
             countdownText.text = $"{timeRemainingSeconds:F1}s";
             PlayCountdownTick(timeRemainingSeconds);
@@ -183,7 +192,10 @@ namespace Game.UI
         {
             if (countdownText != null)
             {
-                countdownText.text = fleeText;
+                countdownText.text =
+                    string.IsNullOrWhiteSpace(fleeText)
+                        ? "!"
+                        : fleeText;
                 countdownText.color = Color.red;
             }
 

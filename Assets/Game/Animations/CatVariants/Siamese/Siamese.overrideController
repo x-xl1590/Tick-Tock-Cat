@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Siamese
+  m_Controller: {fileID: 9100000, guid: 3c4a19425ab086f4e9cf075d0267a8cd, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 4098fdeba1f3b0a4c9d855b136f15c1c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b16db95cc41c3414eabc3f0cf2c1f25b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f16260aa748d5074a9a028d556f9afa0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ee846c2e82e42884bbb983aa4422c15a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d325072b42f24564595e14a175919576, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a217bcccb8bfac84d979c36033b04639, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2463bcb68c058274d9386d289aa12f98, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 56946001e60ec3f4891821570bb7e5fd, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c52e29baa01ba054fa4c5fe59c28dff2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 353a3e1fb4b6a324997684b87ca3e2c8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 28d2aa1787a3cbe4684643d54e6f4325, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fcd2864cdd656d148ae17669364eb2b0, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5844ab956dba71144af7599c73cfd27c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: cdd5d1bf2994b8a47a760365251b71f8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5d56b08812c1cee44afb679700dbc01b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 62a5988a73642a242b5329e0f9b06b6d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ee37ee4373b2cb345984837845e02ca9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e50d906d518d84443992973a6a99d667, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3fac3d56aabb9714c91fb02bd73b63f6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f492c2b68cb08794f9086ec6bed8b795, type: 2}

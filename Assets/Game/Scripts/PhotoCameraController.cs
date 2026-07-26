@@ -1,4 +1,5 @@
 using System;
+using Game.Shop;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -21,6 +22,12 @@ public sealed class PhotoCameraController : MonoBehaviour
     [SerializeField, Min(0.01f)] private float minOrthographicSize = 2.5f;
     [SerializeField, Min(0.01f)] private float maxOrthographicSize = 7.5f;
 
+    [Header("超级镜头升级")]
+    [SerializeField, Range(0.1f, 1f), Tooltip("购买后最小镜头尺寸倍率，越小可以拉得越近")]
+    private float superLensMinimumSizeMultiplier = 0.7f;
+    [SerializeField, Min(1f), Tooltip("购买后镜头移动速度倍率")]
+    private float superLensMoveSpeedMultiplier = 1.25f;
+
     [Header("World Bounds")]
     [SerializeField, Tooltip("指定后会自动使用该背景的世界边界，避免手动尺寸与背景不一致")]
     private SpriteRenderer sceneBoundsRenderer;
@@ -33,6 +40,8 @@ public sealed class PhotoCameraController : MonoBehaviour
     // 用于平滑过渡的目标值
     private Vector3 targetPosition;
     private float targetOrthographicSize;
+    private bool superLensApplied;
+    private PlayerProgressService progressService;
 
     public bool IsPhotoMode => isPhotoMode;
     public Vector2 ActualMovementVelocity { get; private set; }
@@ -109,6 +118,23 @@ public sealed class PhotoCameraController : MonoBehaviour
         ActualMovementVelocity = deltaTime > 0f
             ? ((Vector2)transform.position - positionBeforeFrame) / deltaTime
             : Vector2.zero;
+    }
+
+    private void OnEnable()
+    {
+        progressService = PlayerProgressService.Instance;
+        progressService.ProgressChanged +=
+            ApplySuperLensIfUnlocked;
+        ApplySuperLensIfUnlocked();
+    }
+
+    private void OnDisable()
+    {
+        if (progressService != null)
+        {
+            progressService.ProgressChanged -=
+                ApplySuperLensIfUnlocked;
+        }
     }
 
     public void SetPhotoMode(bool enabled)
@@ -202,6 +228,28 @@ public sealed class PhotoCameraController : MonoBehaviour
         effectiveMin = Mathf.Min(minOrthographicSize, effectiveMax);
     }
 
+    private void ApplySuperLensIfUnlocked()
+    {
+        if (superLensApplied ||
+            progressService == null ||
+            !progressService.IsSuperLensUnlocked)
+        {
+            return;
+        }
+
+        superLensApplied = true;
+        moveSpeed *= Mathf.Max(1f, superLensMoveSpeedMultiplier);
+        minOrthographicSize *= Mathf.Clamp(
+            superLensMinimumSizeMultiplier,
+            0.1f,
+            1f);
+
+        if (photoCamera != null)
+        {
+            ClampTargetZoomAndPosition();
+        }
+    }
+
     private float GetClampedObservationSize()
     {
         GetEffectiveZoomLimits(out float effectiveMin, out float effectiveMax);
@@ -227,5 +275,16 @@ public sealed class PhotoCameraController : MonoBehaviour
         Gizmos.color = Color.cyan;
         GetActiveBounds(out Vector2 activeCenter, out Vector2 activeSize);
         Gizmos.DrawWireCube(activeCenter, activeSize);
+    }
+
+    private void OnValidate()
+    {
+        superLensMinimumSizeMultiplier = Mathf.Clamp(
+            superLensMinimumSizeMultiplier,
+            0.1f,
+            1f);
+        superLensMoveSpeedMultiplier = Mathf.Max(
+            1f,
+            superLensMoveSpeedMultiplier);
     }
 }
